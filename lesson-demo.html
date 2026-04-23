@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Воркшоп №1 – Ящик с инструментами | Курс AI-маркетолог</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800;900&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0e1016;
+  --bg2: #141720;
+  --bg3: #1a1e2a;
+  --sidebar-bg: #111420;
+  --sidebar-w: 240px;
+  --border: rgba(255,255,255,0.07);
+  --border-bright: rgba(255,255,255,0.13);
+  --text: #e2e6f0;
+  --text-dim: #5a6278;
+  --text-mid: #8b95b0;
+  --accent: #facc15;
+  --accent-dim: rgba(250,204,21,0.15);
+  --accent-border: rgba(250,204,21,0.35);
+  --green: #22c55e;
+  --green-dim: rgba(34,197,94,0.12);
+  --green-border: rgba(34,197,94,0.3);
+  --blue: #3b82f6;
+  --blue-dim: rgba(59,130,246,0.12);
+  --blue-border: rgba(59,130,246,0.3);
+  --purple: #8b5cf6;
+  --purple-dim: rgba(139,92,246,0.12);
+  --orange: #facc15;
+  --orange-dim: rgba(250,204,21,0.1);
+  --orange-border: rgba(250,204,21,0.3);
+  --teal: #14b8a6;
+  --gray-dim: rgba(107,114,128,0.15);
+  --gray-border: rgba(107,114,128,0.3);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+/* Кастомный скроллбар — сайдбар и страница */
+html::-webkit-scrollbar,
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+html::-webkit-scrollbar-track,
+.sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+html::-webkit-scrollbar-thumb,
+.sidebar::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(250,204,21,0.15), rgba(250,204,21,0.05));
+  border-radius: 999px;
+  border: 1px solid rgba(250,204,21,0.5);
+  box-shadow: inset 0 0 6px rgba(255,255,255,0.08), 0 0 4px rgba(250,204,21,0.2);
+}
+html::-webkit-scrollbar-thumb:hover,
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(250,204,21,0.3), rgba(250,204,21,0.1));
+  border-color: rgba(250,204,21,0.8);
+  box-shadow: inset 0 0 8px rgba(255,255,255,0.15), 0 0 8px rgba(250,204,21,0.3);
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Manrope', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: var(--sidebar-w);
+  height: 100vh;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+  position: fixed;
+  top: 0; left: 0;
+  display: flex;
+  flex-direction: column;
+  z-index: 200;
+  overflow-y: auto;
+}
+.sidebar-brand {
+  padding: 24px 20px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.sidebar-brand-title {
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+  margin-bottom: 3px;
+}
+.sidebar-brand-sub { font-size: 12px; color: var(--text-dim); }
+.sidebar-progress-wrap {
+  height: 3px;
+  background: var(--border);
+  margin-top: 14px;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.sidebar-progress-bar {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+  width: 0%;
+  transition: width 0.3s ease;
+}
+.sidebar-nav {
+  flex: 1;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  color: var(--text-mid);
+  font-size: 13.5px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  user-select: none;
+}
+.nav-item:hover { background: rgba(255,255,255,0.04); color: var(--text); }
+.nav-item.active {
+  background: var(--accent-dim);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+.nav-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--bg3);
+  border: 1px solid var(--border-bright);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  flex-shrink: 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+  color: var(--text-dim);
+}
+.nav-item.active .nav-icon {
+  background: var(--accent-dim);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+.nav-divider { height: 1px; background: var(--border); margin: 6px 0; }
+
+/* MAIN */
+.main { margin-left: var(--sidebar-w); flex: 1; min-width: 0; }
+
+/* SECTIONS */
+.section {
+  display: none;
+  padding: 48px 48px 80px;
+  max-width: 1100px;
+  animation: fadeUp 0.3s ease both;
+}
+.section.active { display: block; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* HEADERS */
+.section-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 10px;
+}
+.section-title {
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 800;
+  font-size: clamp(32px, 5vw, 56px);
+  color: #fff;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  margin-bottom: 16px;
+}
+.section-title em { font-style: normal; color: var(--accent); }
+.section-desc {
+  font-size: 15px;
+  color: var(--text-mid);
+  max-width: 620px;
+  margin-bottom: 36px;
+  line-height: 1.7;
+}
+.h3 {
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  margin: 24px 0 10px;
+}
+.divider { height: 1px; background: var(--border); margin: 24px 0; }
+
+/* CARDS */
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 22px;
+  margin-bottom: 10px;
+  transition: border-color 0.2s;
+}
+.card:hover { border-color: var(--border-bright); }
+.card-title {
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.card-body { font-size: 13.5px; color: var(--text-mid); line-height: 1.7; }
+.card-body p { margin-bottom: 8px; }
+.card-body p:last-child { margin-bottom: 0; }
+.card-body strong { color: var(--text); }
+
+/* COLLAPSIBLE */
+.collapsible .coll-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+  gap: 12px;
+}
+.coll-header-left { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+.coll-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-dim); width: 22px; flex-shrink: 0; }
+.coll-title { font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: -0.01em; color: var(--text); }
+.coll-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.coll-arrow { color: var(--text-dim); font-size: 11px; transition: transform 0.2s; }
+.coll-arrow.open { transform: rotate(180deg); }
+.coll-body { display: none; border-top: 1px solid var(--border); margin-top: 14px; padding-top: 16px; }
+.coll-body.open { display: block; }
+
+/* BLOCKS */
+.formula {
+  background: rgba(250,204,21,0.06);
+  border: 1px solid rgba(250,204,21,0.2);
+  border-radius: 8px;
+  padding: 14px 18px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--text);
+  margin: 12px 0;
+}
+.quote {
+  border-left: 3px solid var(--accent);
+  padding: 12px 16px;
+  background: rgba(250,204,21,0.04);
+  border-radius: 0 6px 6px 0;
+  font-size: 13.5px;
+  color: var(--text-mid);
+  margin: 12px 0;
+  line-height: 1.7;
+}
+.note {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--text-mid);
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 12px 0;
+}
+.note-icon { flex-shrink: 0; font-size: 14px; margin-top: 1px; }
+.warn {
+  background: var(--orange-dim);
+  border: 1px solid var(--orange-border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--text-mid);
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 12px 0;
+}
+.result-box {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--teal);
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--text-mid);
+}
+.result-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 4px;
+}
+
+/* LISTS */
+.steps-list { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }
+.step-item { display: flex; gap: 12px; align-items: flex-start; }
+.step-dot {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--bg3);
+  border: 1px solid var(--border-bright);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--text-dim);
+  flex-shrink: 0; margin-top: 2px;
+}
+.step-text { font-size: 13.5px; color: var(--text-mid); line-height: 1.6; padding-top: 2px; }
+.step-text strong { color: var(--text); }
+
+ul.blist { list-style: none; display: flex; flex-direction: column; gap: 7px; margin: 10px 0; }
+ul.blist li { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; color: var(--text-mid); line-height: 1.55; }
+ul.blist li::before { content: '→'; color: var(--text-dim); flex-shrink: 0; }
+ul.blist li strong { color: var(--text); }
+
+/* TAGS */
+.tag {
+  display: inline-block; padding: 2px 8px; border-radius: 4px;
+  font-size: 11px; font-weight: 600;
+  font-family: 'JetBrains Mono', monospace; border: 1px solid;
+}
+.tag-green { background: var(--green-dim); border-color: var(--green-border); color: var(--green); }
+.tag-yellow { background: var(--accent-dim); border-color: var(--accent-border); color: var(--accent); }
+.tag-blue { background: var(--blue-dim); border-color: var(--blue-border); color: var(--blue); }
+.tag-gray { background: var(--gray-dim); border-color: var(--gray-border); color: var(--text-dim); }
+.tag-orange { background: var(--orange-dim); border-color: var(--orange-border); color: var(--orange); }
+.tag-purple { background: var(--purple-dim); border-color: rgba(139,92,246,0.3); color: var(--purple); }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+
+/* TABLE */
+.table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); margin: 16px 0; }
+table.stack { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.stack thead th {
+  background: var(--bg3); padding: 10px 13px; text-align: left;
+  font-family: 'JetBrains Mono', monospace; font-size: 10px;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent);
+  border-bottom: 1px solid var(--border); white-space: nowrap;
+}
+table.stack tbody tr { border-bottom: 1px solid var(--border); transition: background 0.15s; }
+table.stack tbody tr:last-child { border-bottom: none; }
+table.stack tbody tr:hover { background: rgba(255,255,255,0.02); }
+table.stack td { padding: 12px 13px; vertical-align: middle; }
+table.stack td:first-child { color: var(--text-dim); font-family: 'JetBrains Mono', monospace; font-size: 11px; width: 30px; }
+.td-tool { font-weight: 700; color: #fff; white-space: nowrap; }
+.td-role { color: var(--text-dim); font-style: italic; font-size: 12px; }
+.td-price { font-family: 'JetBrains Mono', monospace; color: var(--text-mid); font-size: 12px; white-space: nowrap; }
+.td-lesson { font-family: 'JetBrains Mono', monospace; color: var(--text-dim); font-size: 12px; text-align: center; }
+
+/* ARCH */
+.arch {
+  display: flex; align-items: center;
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 10px; padding: 20px 24px;
+  overflow-x: auto; margin: 16px 0; flex-wrap: nowrap;
+}
+.arch-node { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 80px; text-align: center; }
+.arch-icon { width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; border: 1px solid; }
+.arch-name { font-family: 'Unbounded', sans-serif; font-size: 10px; font-weight: 800; letter-spacing: -0.01em; color: var(--text); }
+.arch-role { font-size: 10px; color: var(--text-dim); font-style: italic; }
+.arch-sep { color: var(--text-dim); font-size: 18px; padding: 0 6px; margin-top: -18px; flex-shrink: 0; }
+
+/* TOOL CARDS */
+.tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin: 14px 0; }
+.tool-card {
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 10px; padding: 16px;
+  transition: border-color 0.2s, transform 0.15s;
+}
+.tool-card:hover { border-color: var(--border-bright); transform: translateY(-2px); }
+.tool-card-name { font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 13px; letter-spacing: -0.01em; color: #fff; margin-bottom: 4px; }
+.tool-card-role { font-size: 11.5px; color: var(--text-dim); font-style: italic; margin-bottom: 8px; }
+.tool-card-desc { font-size: 13px; color: var(--text-mid); line-height: 1.6; }
+
+/* CHECKLIST */
+.checklist { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+.check-item { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; color: var(--text-mid); line-height: 1.5; cursor: pointer; user-select: none; }
+.check-item.done { opacity: 0.5; text-decoration: line-through; }
+.check-box { width: 17px; height: 17px; border-radius: 4px; border: 1.5px solid var(--border-bright); flex-shrink: 0; margin-top: 3px; transition: background 0.15s, border-color 0.15s; display: flex; align-items: center; justify-content: center; }
+.check-box.red { border-color: rgba(239,68,68,0.5); background: rgba(239,68,68,0.07); }
+.check-item.done .check-box { background: var(--green) !important; border-color: var(--green) !important; }
+.check-item.done .check-box::after { content: '✓'; font-size: 11px; color: #000; font-weight: 700; }
+
+/* DZ GROUP */
+.dz-group { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 10px; }
+.dz-group-header { padding: 14px 18px; border-bottom: 1px solid var(--border); }
+.dz-group-label { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; }
+.dz-group-label.red { color: #ef4444; }
+.dz-group-label.gray { color: var(--text-dim); }
+.dz-group-body { padding: 14px 18px; }
+
+/* STAT ROW */
+.stat-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 10px; margin: 20px 0 32px; }
+.stat-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
+.stat-val { font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 36px; color: var(--accent); line-height: 1; margin-bottom: 8px; letter-spacing: -0.01em; }
+.stat-label { font-size: 12px; color: var(--text-dim); }
+
+/* INSIGHT */
+.insight-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin: 16px 0; }
+.insight-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 18px; }
+.insight-num { font-family: 'Unbounded', sans-serif; font-weight: 900; font-size: 36px; color: rgba(255,255,255,0.05); line-height: 1; margin-bottom: 8px; }
+.insight-title { font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 12px; letter-spacing: -0.01em; color: var(--text); margin-bottom: 6px; }
+.insight-text { font-size: 12.5px; color: var(--text-mid); line-height: 1.6; }
+
+/* CODE */
+code {
+  font-family: 'JetBrains Mono', monospace; font-size: 12px;
+  background: var(--bg3); border: 1px solid var(--border);
+  padding: 1px 6px; border-radius: 4px; color: var(--accent);
+}
+
+/* TOOLTIP / TERM DEFINITIONS */
+.term {
+  border-bottom: 1px dashed rgba(250,204,21,0.5);
+  cursor: help;
+  color: inherit;
+  position: relative;
+  display: inline;
+}
+.term::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1e2330;
+  border: 1px solid var(--accent-border);
+  color: var(--text);
+  font-size: 12px;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 500;
+  line-height: 1.5;
+  padding: 8px 12px;
+  border-radius: 8px;
+  white-space: normal;
+  width: 220px;
+  text-align: left;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+  z-index: 999;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+}
+.term:hover::after { opacity: 1; }
+
+/* GLOSSARY BOX */
+.glossary {
+  background: rgba(250,204,21,0.04);
+  border: 1px solid rgba(250,204,21,0.15);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin: 16px 0;
+}
+.glossary-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.glossary-item {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.glossary-item:last-child { margin-bottom: 0; }
+.glossary-term { color: var(--text); font-weight: 600; white-space: nowrap; flex-shrink: 0; }
+.glossary-def { color: var(--text-dim); }
+
+/* NAV BUTTONS */
+.section-nav-btns {
+  display: flex;
+  gap: 10px;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--border-bright);
+  background: var(--bg2);
+  color: var(--text-mid);
+  transition: all 0.15s;
+  user-select: none;
+}
+
+.nav-btn:hover {
+  background: var(--bg3);
+  color: var(--text);
+  border-color: var(--accent-border);
+}
+
+.nav-btn.next {
+  margin-left: auto;
+  background: var(--accent-dim);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.nav-btn.next:hover {
+  background: rgba(250,204,21,0.22);
+  color: #fff;
+}
+.mobile-header {
+  display: none; position: fixed; top: 0; left: 0; right: 0;
+  height: 50px; background: var(--sidebar-bg);
+  border-bottom: 1px solid var(--border); z-index: 300;
+  align-items: center; padding: 0 16px; gap: 12px;
+}
+.burger { width: 32px; height: 32px; display: flex; flex-direction: column; justify-content: center; gap: 5px; cursor: pointer; }
+.burger span { display: block; height: 2px; background: var(--text-mid); border-radius: 2px; }
+.mobile-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px; color: var(--accent); }
+.sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 190; }
+
+@media (max-width: 900px) {
+  .mobile-header { display: flex; }
+  .sidebar { transform: translateX(-100%); transition: transform 0.25s ease; }
+  .sidebar.open { transform: translateX(0); }
+  .sidebar-overlay.show { display: block; }
+  .main { margin-left: 0; padding-top: 50px; }
+  .section { padding: 32px 20px 60px; }
+}
+</style>
+</head>
+<body>
+
+<div class="mobile-header">
+  <div class="burger" onclick="toggleSidebar()"><span></span><span></span><span></span></div>
+  <div style="display:flex;align-items:center;gap:8px;">
+    <div style="display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;background:rgba(250,204,21,0.08);border:1px solid rgba(250,204,21,0.3);">
+      <span style="width:7px;height:7px;border-radius:50%;background:var(--accent);flex-shrink:0;display:block;"></span>
+      <span style="font-family:'Manrope',sans-serif;font-size:13px;font-weight:600;color:var(--accent);">Воркшоп 1 из 8</span>
+    </div>
+    <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-dim);letter-spacing:0.08em;">AI-маркетолог</span>
+  </div>
+</div>
+<div class="sidebar-overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div style="padding: 16px 20px 0; display:flex; flex-direction:column; align-items:center; gap:6px;">
+    <div style="display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;background:rgba(250,204,21,0.08);border:1px solid rgba(250,204,21,0.3);">
+      <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0;display:block;"></span>
+      <span style="font-family:'Manrope',sans-serif;font-size:13px;font-weight:600;color:var(--accent);">Воркшоп 1 из 8</span>
+    </div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-dim);">AI-маркетолог</div>
+  </div>
+  <div class="sidebar-brand">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-dim);margin-bottom:6px;">Курс · AI-маркетолог</div>
+    <div class="sidebar-brand-title">ВОРКШОП №1</div>
+    <div class="sidebar-brand-sub">Ящик с инструментами: собираем AI-стек</div>
+    <div class="sidebar-progress-wrap">
+      <div class="sidebar-progress-bar" id="progressBar"></div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-item active" onclick="showSection('home', this)">
+      <div class="nav-icon">🏠</div>Главная
+    </div>
+    <div class="nav-item" onclick="showSection('prereq', this)">
+      <div class="nav-icon">📖</div>Перед стартом
+    </div>
+    <div class="nav-divider"></div>
+    <div class="nav-item" onclick="showSection('start', this)">
+      <div class="nav-icon">🗃</div>Собираем инструментарий
+    </div>
+    <div class="nav-item" onclick="showSection('stack', this)">
+      <div class="nav-icon">2</div>Все инструменты
+    </div>
+    <div class="nav-item" onclick="showSection('tools', this)">
+      <div class="nav-icon">3</div>Обзор нейронок
+    </div>
+    <div class="nav-divider"></div>
+    <div class="nav-item" onclick="showSection('install', this)">
+      <div class="nav-icon">⚙</div>Установка и настройка
+    </div>
+    <div class="nav-item" onclick="showSection('subscriptions', this)">
+      <div class="nav-icon">💳</div>Подписки дешевле
+    </div>
+    <div class="nav-divider"></div>
+    <div class="nav-item" onclick="showSection('practice', this)">
+      <div class="nav-icon">▶</div>Практика сейчас
+    </div>
+    <div class="nav-item" onclick="showSection('homework', this)">
+      <div class="nav-icon">📋</div>Задание для внедрения
+    </div>
+    <div class="nav-item" onclick="showSection('memo', this)">
+      <div class="nav-icon">📌</div>Памятка
+    </div>
+    <div class="nav-item" onclick="showSection('next', this)">
+      <div class="nav-icon">→</div>Что дальше
+    </div>
+  </nav>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- ГЛАВНАЯ -->
+<section class="section active" id="s-home">
+  <div class="section-eyebrow">AI-маркетолог · Воркшоп №1</div>
+  <h1 class="section-title">Фундамент AI:<br><em>ключевой стек</em></h1>
+
+  <p style="font-size:16px;color:var(--text-mid);line-height:1.8;max-width:580px;margin-bottom:32px;">
+    Большинство людей открывают <a href="https://chatgpt.com/" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">ChatGPT</a>, что-то спрашивают, получают ответ — и закрывают.
+    Ощущение, что пользуешься AI, есть, а <strong style="color:var(--text);">результата — нет.</strong>
+    Сегодня мы это исправим.
+  </p>
+
+  <!-- БОЛЬ + ЯЩИК — единый блок -->
+  <div style="border-left:3px solid rgba(250,204,21,0.4);padding:24px 28px;margin-bottom:56px;max-width:620px;background:var(--bg2);border-radius:0 12px 12px 0;position:relative;overflow:hidden;">
+    <div style="position:absolute;top:-8px;right:20px;font-size:72px;opacity:0.05;line-height:1;pointer-events:none;user-select:none;">🗃</div>
+    <div style="font-size:15px;color:var(--text-dim);line-height:1.7;margin-bottom:20px;">
+      Другие создают желаемые результаты быстрее. Делают больше. А ты не понимаешь — за счет чего?
+    </div>
+    <div style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:clamp(20px,3vw,28px);color:#fff;line-height:1.2;margin-bottom:14px;">
+      Один инструмент —<br>ограничение.<br>Тебе доступен целый арсенал.
+    </div>
+    <div style="font-size:14px;color:var(--text-dim);line-height:1.7;margin-bottom:14px;">
+      Это как иметь отвертку в шкафу и думать, что ты строитель.
+    </div>
+    <div style="font-size:14px;color:var(--text-mid);line-height:1.7;margin-bottom:20px;">
+      Сегодня собираем инструментарий — каждая нейронка на своём месте, делает то, в чем реально сильна.
+    </div>
+    <div style="display:flex;align-items:center;gap:14px;padding-top:16px;border-top:1px solid var(--border);">
+      <div style="width:48px;height:48px;border-radius:10px;background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.25);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;">🗃</div>
+      <div>
+        <div style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:14px;color:#fff;margin-bottom:3px;">Ящик с инструментами</div>
+        <div style="font-size:12px;color:var(--text-dim);">Воркшоп №1 — наполняем. Воркшоп №2 — начинаем строить.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- СТАТЫ -->
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:56px;">
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:24px 20px;">
+      <div style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:36px;color:var(--accent);line-height:1;margin-bottom:8px;">12</div>
+      <div style="font-size:13px;color:var(--text-dim);">инструментов в стеке</div>
+    </div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:24px 20px;">
+      <div style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:36px;color:var(--accent);line-height:1;margin-bottom:8px;">×3</div>
+      <div style="font-size:13px;color:var(--text-dim);">быстрее с голосовым вводом</div>
+    </div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:24px 20px;">
+      <div style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:36px;color:var(--accent);line-height:1;margin-bottom:8px;">$200+</div>
+      <div style="font-size:13px;color:var(--text-dim);">сохраненного бюджета на подписках</div>
+    </div>
+  </div>
+
+  <!-- ЕСЛИ / ЕСЛИ НЕТ — как на скрине -->
+  <div style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:14px;color:var(--text);margin-bottom:16px;">Что меняется после воркшопа</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:56px;">
+
+    <!-- ЕСЛИ СДЕЛАЕШЬ -->
+    <div style="background:rgba(34,197,94,0.05);border:1px solid rgba(34,197,94,0.25);border-radius:14px;padding:24px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:20px;">
+        <span style="font-size:16px;">✅</span>
+        <span style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--green);">Если сделаешь</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:13px;">
+        <div style="display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--text-mid);line-height:1.5;">
+          <span style="color:var(--green);flex-shrink:0;margin-top:1px;">✓</span>
+          <span>Стек из 10+ нейронок настроен на компьютере и телефоне</span>
+        </div>
+        <div style="display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--text-mid);line-height:1.5;">
+          <span style="color:var(--green);flex-shrink:0;margin-top:1px;">✓</span>
+          <span>Голосовой ввод — скорость работы с AI ×3 уже сегодня</span>
+        </div>
+        <div style="display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--text-mid);line-height:1.5;">
+          <span style="color:var(--green);flex-shrink:0;margin-top:1px;">✓</span>
+          <span>Знаешь, какой инструмент для какой задачи — не гадаешь, а берёшь нужный</span>
+        </div>
+        <div style="display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--text-mid);line-height:1.5;">
+          <span style="color:var(--green);flex-shrink:0;margin-top:1px;">✓</span>
+          <span>Подписки в 2–3 раза дешевле — знаешь где и как</span>
+        </div>
+        <div style="display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--text-mid);line-height:1.5;">
+          <span style="color:var(--green);flex-shrink:0;margin-top:1px;">✓</span>
+          <span>Готов к воркшопу №2 — боевой режим, цепочки нейронок</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ЕСЛИ НЕ СДЕЛАЕШЬ -->
+    <div style="background:rgba(239,68,68,0.05);border:1px solid rgba(239,68,68,0.2);border-radius:14px;padding:24px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:20px;">
+        <span style="font-size:16px;">❌</span>
+        <span style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#ef4444;">Если не сделаешь</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:13px;">
+        <div style="display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--text-mid);line-height:1.5;">
+          <span style="color:#ef4444;flex-shrink:0;margin-top:1px;">✗</span>
+          <span>Один <a href="https://chatgpt.com/" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">ChatGPT</a> — один консультант со слепыми пятнами</span>
+        </div>
+        <div style="display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--text-mid);line-height:1.5;">
+          <span style="color:#ef4444;flex-shrink:0;margin-top:1px;">✗</span>
+          <span>Следующий воркшоп — вдвое менее полезный. Там уже строим цепочки</span>
+        </div>
+        <div style="display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--text-mid);line-height:1.5;">
+          <span style="color:#ef4444;flex-shrink:0;margin-top:1px;">✗</span>
+          <span>Конкуренты продолжают работать быстрее — ты не понимаешь за счет чего</span>
+        </div>
+        <div style="display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--text-mid);line-height:1.5;">
+          <span style="color:#ef4444;flex-shrink:0;margin-top:1px;">✗</span>
+          <span>$200/год вместо $7 — переплачиваешь за то же самое</span>
+        </div>
+        <div style="display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--text-mid);line-height:1.5;">
+          <span style="color:#ef4444;flex-shrink:0;margin-top:1px;">✗</span>
+          <span>Скорость ×1 вместо ×3 — тормозишь на клавиатуре вместо работы</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- МЕСТО В КУРСЕ -->
+  <div style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:14px;color:var(--text);margin-bottom:16px;">Этот воркшоп в системе курса</div>
+  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:28px;margin-bottom:56px;">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px;">
+
+      <div style="text-align:center;">
+        <div style="width:44px;height:44px;border-radius:50%;background:var(--accent-dim);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-family:'Unbounded',sans-serif;font-size:13px;font-weight:800;color:var(--accent);margin:0 auto 10px;">1</div>
+        <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:3px;">Стек</div>
+        <div style="font-size:11px;color:var(--text-dim);line-height:1.4;">AI-инструменты маркетолога</div>
+      </div>
+
+      <div style="text-align:center;opacity:0.6;">
+        <div style="width:44px;height:44px;border-radius:50%;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'Unbounded',sans-serif;font-size:13px;font-weight:800;color:var(--text-dim);margin:0 auto 10px;">2</div>
+        <div style="font-size:12px;font-weight:700;color:var(--text-dim);margin-bottom:3px;">Промпты</div>
+        <div style="font-size:11px;color:var(--text-dim);line-height:1.4;">Маркетинговые задачи, цепочки</div>
+      </div>
+
+      <div style="text-align:center;opacity:0.6;">
+        <div style="width:44px;height:44px;border-radius:50%;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'Unbounded',sans-serif;font-size:13px;font-weight:800;color:var(--text-dim);margin:0 auto 10px;">3</div>
+        <div style="font-size:12px;font-weight:700;color:var(--text-dim);margin-bottom:3px;">Контент</div>
+        <div style="font-size:11px;color:var(--text-dim);line-height:1.4;">Тексты, SMM, реклама</div>
+      </div>
+
+      <div style="text-align:center;opacity:0.6;">
+        <div style="width:44px;height:44px;border-radius:50%;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'Unbounded',sans-serif;font-size:13px;font-weight:800;color:var(--text-dim);margin:0 auto 10px;">8</div>
+        <div style="font-size:12px;font-weight:700;color:var(--text-dim);margin-bottom:3px;">Система</div>
+        <div style="font-size:11px;color:var(--text-dim);line-height:1.4;">AI-маркетинг в продажах</div>
+      </div>
+
+    </div>
+    <div style="padding-top:18px;border-top:1px solid var(--border);font-size:13px;color:var(--text-mid);line-height:1.7;">
+      Сначала — среда. Без нее следующие воркшопы это теория без инструментов.
+      <strong style="color:var(--text);">Настраиваем сегодня — дальше работаем только руками.</strong>
+      Впереди: AI в создании контента, рекламе, SMM и маркетинговой аналитике. Всё это ждёт после того, как стек собран.
+    </div>
+  </div>
+
+  <div class="note">
+    <span class="note-icon">💡</span>
+    <span>Этот воркшоп никуда не пропадает. Возвращайся и повторяй любое действие пошагово. Застрял — перемотал, посмотрел, сделал.</span>
+  </div>
+
+</section>
+
+
+
+<!-- ПЕРЕД СТАРТОМ -->
+<section class="section" id="s-prereq">
+  <div class="section-eyebrow">Для новичков в AI</div>
+  <h1 class="section-title">Перед<br><em>стартом</em></h1>
+  <p class="section-desc">Если какие-то слова на воркшопе звучат незнакомо — загляни сюда. Здесь объясняем простым языком без воды.</p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-bottom:40px;">
+
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;transition:border-color 0.2s;" onmouseover="this.style.borderColor='var(--border-bright)'" onmouseout="this.style.borderColor='var(--border)'">
+      <div style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:13px;color:var(--accent);">Ресерч / Deep Research</div>
+      <div style="font-size:13.5px;color:var(--text-mid);line-height:1.6;">Глубокий поиск информации. AI сам ищет, анализирует и структурирует данные.</div>
+      <div style="font-size:12px;color:var(--text-dim);border-top:1px solid var(--border);padding-top:8px;margin-top:4px;">💡 Как аналитик, который сделал работу за несколько минут</div>
+    </div>
+
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;transition:border-color 0.2s;" onmouseover="this.style.borderColor='var(--border-bright)'" onmouseout="this.style.borderColor='var(--border)'">
+      <div style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:13px;color:var(--accent);">Vibe-coding</div>
+      <div style="font-size:13.5px;color:var(--text-mid);line-height:1.6;">Создание сайтов и приложений голосом или текстом — без знания программирования.</div>
+      <div style="font-size:12px;color:var(--text-dim);border-top:1px solid var(--border);padding-top:8px;margin-top:4px;">💡 Говоришь AI что нужно — он пишет код</div>
+    </div>
+
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;transition:border-color 0.2s;" onmouseover="this.style.borderColor='var(--border-bright)'" onmouseout="this.style.borderColor='var(--border)'">
+      <div style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:13px;color:var(--accent);">Горячие клавиши</div>
+      <div style="font-size:13.5px;color:var(--text-mid);line-height:1.6;">Сочетание кнопок на клавиатуре, которое запускает действие быстро.</div>
+      <div style="font-size:12px;color:var(--text-dim);border-top:1px solid var(--border);padding-top:8px;margin-top:4px;">💡 Ctrl+C — это «скопировать». В <a href="https://ref.wisprflow.ai/konstantin-karpushin" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Wispr Flow</a> настраиваешь свою</div>
+    </div>
+
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;transition:border-color 0.2s;" onmouseover="this.style.borderColor='var(--border-bright)'" onmouseout="this.style.borderColor='var(--border)'">
+      <div style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:13px;color:var(--accent);">API</div>
+      <div style="font-size:13.5px;color:var(--text-mid);line-height:1.6;">Способ соединить два приложения между собой. Нас это пока почти не касается — появится в модуле 3.</div>
+      <div style="font-size:12px;color:var(--text-dim);border-top:1px solid var(--border);padding-top:8px;margin-top:4px;">💡 Как розетка: втыкаешь — и они работают вместе</div>
+    </div>
+
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;transition:border-color 0.2s;" onmouseover="this.style.borderColor='var(--border-bright)'" onmouseout="this.style.borderColor='var(--border)'">
+      <div style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:13px;color:var(--accent);">Private / Shared account</div>
+      <div style="font-size:13.5px;color:var(--text-mid);line-height:1.6;"><strong style="color:var(--text);">Private</strong> — аккаунт только твой, данные твои. <strong style="color:var(--text);">Shared</strong> — общий на нескольких незнакомых людей.</div>
+      <div style="font-size:12px;color:var(--text-dim);border-top:1px solid var(--border);padding-top:8px;margin-top:4px;">⚠ Всегда берем только Private — иначе потеряешь все данные</div>
+    </div>
+
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;transition:border-color 0.2s;" onmouseover="this.style.borderColor='var(--border-bright)'" onmouseout="this.style.borderColor='var(--border)'">
+      <div style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:13px;color:var(--accent);">Конверсия</div>
+      <div style="font-size:13.5px;color:var(--text-mid);line-height:1.6;">Процент людей, которые сделали нужное действие — купили, написали, позвонили.</div>
+      <div style="font-size:12px;color:var(--text-dim);border-top:1px solid var(--border);padding-top:8px;margin-top:4px;">💡 «Конверсия выросла» = больше клиентов при том же трафике</div>
+    </div>
+
+  </div>
+
+  <div class="note">
+    <span class="note-icon">💡</span>
+    <span>Термины с подчеркиванием встречаются по всему гайду — наведи на них мышкой и увидишь быстрое объяснение прямо в тексте.</span>
+  </div>
+
+</section>
+
+<!-- О ЧЕМ ВОРКШОП -->
+<section class="section" id="s-start">
+  <div class="section-eyebrow">Собираем инструментарий</div>
+  <h1 class="section-title">Собираем<br><em>инструментарий</em></h1>
+  <p class="section-desc">Почему один <a href="https://chatgpt.com/" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">ChatGPT</a> — это одна отвертка, а не ящик. И что изменится, когда ящик будет собран.</p>
+
+  <!-- Визуальная метафора: ящик → система -->
+  <div style="display:flex;gap:0;align-items:stretch;margin-bottom:28px;border-radius:12px;overflow:hidden;border:1px solid var(--border);">
+    <div style="flex:1;background:rgba(239,68,68,0.06);border-right:1px solid var(--border);padding:20px;display:flex;flex-direction:column;gap:8px;">
+      <div style="font-size:28px;">🪛</div>
+      <div style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:12px;color:#ef4444;">Было</div>
+      <div style="font-size:13px;color:var(--text-mid);line-height:1.5;">Один ChatGPT.<br>Одна отвертка.<br>Спросил — закрыл.</div>
+    </div>
+    <div style="flex:1;background:rgba(250,204,21,0.06);border-right:1px solid var(--border);padding:20px;display:flex;flex-direction:column;gap:8px;">
+      <div style="font-size:28px;">🗃</div>
+      <div style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:12px;color:var(--accent);">После этого воркшопа</div>
+      <div style="font-size:13px;color:var(--text-mid);line-height:1.5;">12 инструментов.<br>Каждый на своём месте.<br>Ящик собран.</div>
+    </div>
+    <div style="flex:1;background:rgba(34,197,94,0.06);padding:20px;display:flex;flex-direction:column;gap:8px;">
+      <div style="font-size:28px;">🏗️</div>
+      <div style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:12px;color:var(--green);">Дальше</div>
+      <div style="font-size:13px;color:var(--text-mid);line-height:1.5;">Строим систему.<br>Цепочки. Автоматизация.<br>AI в деле.</div>
+    </div>
+  </div>
+
+  <div class="warn">
+    <span class="note-icon">⚠</span>
+    <span>Если что-то не получается с первого раза — это норма. Застрял → скриншот → <a href="https://chatgpt.com/" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">ChatGPT</a>: «Что делать?» → план Б всегда найдется.</span>
+  </div>
+
+  <div class="note" style="margin-top:10px;">
+    <span class="note-icon">🙋</span>
+    <span>Незнакомые слова? Загляни в раздел <strong>«Перед стартом»</strong> — там глоссарий с объяснениями всех терминов.</span>
+  </div>
+</section>
+
+<!-- ВСЕ ИНСТРУМЕНТЫ -->
+<section class="section" id="s-stack">
+  <div class="section-eyebrow">Полный список</div>
+  <h1 class="section-title">Все<br><em>инструменты</em></h1>
+  <p class="section-desc">12 инструментов стека — версии, цены, статус и на каком воркшопе разбираем.</p>
+
+  <div class="table-wrap" style="overflow-x:auto;">
+    <table class="stack" style="min-width:1050px;">
+      <thead>
+        <tr>
+          <th>#</th><th>Инструмент</th><th>Роль в стеке</th><th>Версия</th>
+          <th>Цена</th><th>Статус</th><th>Платформа</th><th>Используется в модулях</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td class="td-tool"><a href="https://ref.wisprflow.ai/konstantin-karpushin" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Wispr Flow</a></td><td class="td-role">Голосовой ввод</td><td><span class="tag tag-green">Бесплатно</span></td><td class="td-price">$0</td><td><span class="tag tag-green">Обязательно</span></td><td>Десктоп</td><td><span class="tag tag-yellow">1</span> <span class="tag tag-gray">8</span></td></tr>
+        <tr><td>2</td><td class="td-tool"><a href="https://claude.ai" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Claude</a></td><td class="td-role">Тексты, вайб-кодинг</td><td><span class="tag tag-yellow">Pro</span></td><td class="td-price">$20/мес</td><td><span class="tag tag-blue">Рекомендовано</span></td><td>Десктоп + Тел.</td><td><span class="tag tag-yellow">все</span></td></tr>
+        <tr><td>3</td><td class="td-tool"><a href="https://zoogvpn.com/?utm_source=zoog_affiliate&utm_medium=revshare&utm_campaign=aff6980599bb38b7&a_aid=6980599bb38b7" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">ZoogVPN</a> / <a href="https://protonvpn.com/" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">ProtonVPN</a></td><td class="td-role">Доступ к сервисам</td><td><span class="tag tag-yellow">Платно</span></td><td class="td-price">~$3–5/мес</td><td><span class="tag tag-gray">По необходимости</span></td><td>Десктоп + Тел.</td><td><span class="tag tag-yellow">1</span></td></tr>
+        <tr><td>4</td><td class="td-tool"><a href="https://chatgpt.com/" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">ChatGPT</a></td><td class="td-role">Исследователь №1, база</td><td><span class="tag tag-yellow">Plus</span></td><td class="td-price">$20/мес</td><td><span class="tag tag-green">Обязательно</span></td><td>Десктоп + Тел.</td><td><span class="tag tag-yellow">1</span> <span class="tag tag-gray">2</span> <span class="tag tag-gray">4</span> <span class="tag tag-gray">6</span> <span class="tag tag-gray">9</span></td></tr>
+        <tr><td>5</td><td class="td-tool"><a href="https://perplexity.ai" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Perplexity</a></td><td class="td-role">Исследователь №2</td><td><span class="tag tag-yellow">Pro</span></td><td class="td-price">$3–7/год (<a href="https://www.z2u.com/r/Codebridge" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Z2U</a>)</td><td><span class="tag tag-green">Обязательно</span></td><td>Десктоп + Тел.</td><td><span class="tag tag-yellow">1</span> <span class="tag tag-gray">2</span> <span class="tag tag-gray">4</span> <span class="tag tag-gray">9</span></td></tr>
+        <tr><td>6</td><td class="td-tool"><a href="https://gemini.google.com" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Gemini</a></td><td class="td-role">Мозг системы</td><td><span class="tag tag-yellow">Pro</span></td><td class="td-price">1 мес бесплатно</td><td><span class="tag tag-green">Обязательно</span></td><td>Десктоп + Тел.</td><td><span class="tag tag-yellow">1</span> <span class="tag tag-gray">2</span> <span class="tag tag-gray">3</span> <span class="tag tag-gray">4</span> <span class="tag tag-gray">5</span></td></tr>
+        <tr><td>7</td><td class="td-tool"><a href="https://aistudio.google.com/" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Google AI Studio</a></td><td class="td-role">Лаборатория</td><td><span class="tag tag-blue">В составе Google</span></td><td class="td-price">$0</td><td><span class="tag tag-purple">Позже</span></td><td>Десктоп</td><td><span class="tag tag-yellow">1</span> <span class="tag tag-gray">3</span> <span class="tag tag-gray">8</span></td></tr>
+        <tr><td>8</td><td class="td-tool"><a href="https://notebooklm.google.com" target="_blank" style="color:var(--blue);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">NotebookLM</a></td><td class="td-role">Сердце / Память</td><td><span class="tag tag-blue">Pro (в <a href="https://gemini.google.com" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Gemini</a>)</span></td><td class="td-price">В составе</td><td><span class="tag tag-green">Обязательно</span></td><td>Десктоп + Тел.</td><td><span class="tag tag-yellow">1</span> <span class="tag tag-gray">2</span> <span class="tag tag-gray">3</span> <span class="tag tag-gray">4</span> <span class="tag tag-gray">5</span> <span class="tag tag-gray">9</span></td></tr>
+        <tr><td>9</td><td class="td-tool"><a href="https://x.com/i/grok" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Grok</a></td><td class="td-role">Альтернативный ресерч</td><td><span class="tag tag-orange">Free / Pro</span></td><td class="td-price">~$40/мес Pro</td><td><span class="tag tag-gray">Не обязат. Pro</span></td><td>Десктоп + Тел.</td><td><span class="tag tag-yellow">1</span> <span class="tag tag-gray">6</span> <span class="tag tag-gray">9</span></td></tr>
+        <tr><td>10</td><td class="td-tool"><a href="https://www.perplexity.ai/comet" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;"><a href="https://www.perplexity.ai/comet" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Comet</a> Browser</a></td><td class="td-role">Исполнитель</td><td><span class="tag tag-green">Бесплатно</span></td><td class="td-price">$0</td><td><span class="tag tag-green">Обязательно</span></td><td>Десктоп</td><td><span class="tag tag-yellow">1</span></td></tr>
+        <tr><td>11</td><td class="td-tool"><a href="https://www.lastpass.com/" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">LastPass</a></td><td class="td-role">Менеджер паролей</td><td><span class="tag tag-yellow">Платно</span></td><td class="td-price">—</td><td><span class="tag tag-blue">Рекомендовано</span></td><td>Десктоп + Тел.</td><td><span class="tag tag-yellow">1</span></td></tr>
+        <tr><td>12</td><td class="td-tool"><a href="https://www.z2u.com/r/Codebridge" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Z2U</a> / <a href="https://gglead.org/ggsel3/?flow=10981" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">GGSEL</a></td><td class="td-role">Маркетплейс подписок</td><td><span class="tag tag-gray">—</span></td><td class="td-price">—</td><td><span class="tag tag-gray">Опционально</span></td><td>Веб</td><td><span class="tag tag-yellow">1</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Архитектура стека</div>
+  <div class="arch">
+    <div class="arch-node">
+      <div class="arch-icon" style="background:var(--blue-dim);border-color:var(--blue-border)">🔍</div>
+      <div class="arch-name"><a href="https://perplexity.ai" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Perplexity</a></div><div class="arch-role">исследователь</div>
+    </div>
+    <div class="arch-sep">+</div>
+    <div class="arch-node">
+      <div class="arch-icon" style="background:var(--blue-dim);border-color:var(--blue-border)">💬</div>
+      <div class="arch-name"><a href="https://chatgpt.com/" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">ChatGPT</a></div><div class="arch-role">исследователь</div>
+    </div>
+    <div class="arch-sep">→</div>
+    <div class="arch-node">
+      <div class="arch-icon" style="background:var(--orange-dim);border-color:var(--orange-border)">🔥</div>
+      <div class="arch-name"><a href="https://notebooklm.google.com" target="_blank" style="color:var(--blue);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">NotebookLM</a></div><div class="arch-role">память</div>
+    </div>
+    <div class="arch-sep">+</div>
+    <div class="arch-node">
+      <div class="arch-icon" style="background:var(--accent-dim);border-color:var(--accent-border)">✨</div>
+      <div class="arch-name"><a href="https://gemini.google.com" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Gemini</a></div><div class="arch-role">мозг</div>
+    </div>
+    <div class="arch-sep">→</div>
+    <div class="arch-node">
+      <div class="arch-icon" style="background:var(--purple-dim);border-color:rgba(139,92,246,0.3)">🌐</div>
+      <div class="arch-name"><a href="https://www.perplexity.ai/comet" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Comet</a></div><div class="arch-role">исполнитель</div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:12px;">
+    <div style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:12px 14px;">
+      <div style="font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--blue);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px;">Исследователь</div>
+      <div style="font-size:12.5px;color:var(--text-mid);line-height:1.5;">Ищет информацию в интернете и собирает ее для тебя. Как умный помощник-аналитик.</div>
+    </div>
+    <div style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:12px 14px;">
+      <div style="font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--orange);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px;">Память</div>
+      <div style="font-size:12.5px;color:var(--text-mid);line-height:1.5;">Хранит все твои материалы, документы, статьи. Отвечает на вопросы по ним.</div>
+    </div>
+    <div style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:12px 14px;">
+      <div style="font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--accent);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px;">Мозг</div>
+      <div style="font-size:12.5px;color:var(--text-mid);line-height:1.5;">Обрабатывает информацию, создает изображения, глубоко думает над сложными задачами.</div>
+    </div>
+    <div style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:12px 14px;">
+      <div style="font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--purple);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px;">Исполнитель</div>
+      <div style="font-size:12.5px;color:var(--text-mid);line-height:1.5;">Делает действия за тебя прямо в браузере — заполняет формы, ищет, бронирует.</div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ОБЗОР НЕЙРОНОК -->
+<section class="section" id="s-tools">
+  <div class="section-eyebrow">Часть 1 · Обзор</div>
+  <h1 class="section-title">Обзор<br><em>нейронок</em></h1>
+  <p class="section-desc">Что умеет каждый инструмент, для чего конкретно используем и какую роль играет в стеке.</p>
+
+  <div class="card collapsible">
+    <div class="coll-header" onclick="toggleColl(this)">
+      <div class="coll-header-left"><div class="coll-num">🎤</div><div class="coll-title"><a href="https://ref.wisprflow.ai/konstantin-karpushin" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Wispr Flow</a> — голосовой ввод</div></div>
+      <div class="coll-right"><span class="tag tag-green">Бесплатно</span><div class="coll-arrow">▼</div></div>
+    </div>
+    <div class="coll-body">
+      <p class="card-body"><strong>Зачем:</strong> Когда диктуешь голосом — думаешь быстрее и свободнее. Не редактируешь себя на ходу. Скорость работы с AI вырастает в 3 раза.</p>
+      <p class="card-body"><strong>Только на компьютер</strong> — на телефоне есть встроенный голосовой ввод, его достаточно.</p>
+      <div class="formula">💡 Говори как с человеком — не смотри на экран, не жди текста. Текст появится сам.</div>
+    </div>
+  </div>
+
+  <div class="card collapsible">
+    <div class="coll-header" onclick="toggleColl(this)">
+      <div class="coll-header-left"><div class="coll-num">🔍</div><div class="coll-title"><a href="https://perplexity.ai" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Perplexity</a> — Исследователь №1</div></div>
+      <div class="coll-right"><span class="tag tag-yellow">Pro</span><div class="coll-arrow">▼</div></div>
+    </div>
+    <div class="coll-body">
+      <p class="card-body"><strong>Для чего:</strong> Глубокий ресерч с реальными ссылками на источники. Не просто ответ — ответ с доказательной базой.</p>
+      <div class="quote">«Каждое утро <a href="https://perplexity.ai" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Perplexity</a> собирает мне подборку статей по AI за 2–5 дней. Я копирую в <a href="https://notebooklm.google.com" target="_blank" style="color:var(--blue);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">NotebookLM</a> — он делает <span class="term" data-tip="аудиопересказ = NotebookLM превращает текст в подкаст: два голоса обсуждают содержание статьи. Слушаешь как радио, пока занимаешься своими делами">аудиопересказ</span>. Пока чищу зубы — уже в курсе.»</div>
+      <div class="note"><span class="note-icon">💡</span><span>Цены на подписки — в разделе <strong>«Подписки дешевле»</strong>. Только Private Account.</span></div>
+    </div>
+  </div>
+
+  <div class="card collapsible">
+    <div class="coll-header" onclick="toggleColl(this)">
+      <div class="coll-header-left"><div class="coll-num">💬</div><div class="coll-title"><a href="https://chatgpt.com/" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">ChatGPT</a> — база, must-have</div></div>
+      <div class="coll-right"><span class="tag tag-yellow">Plus</span><div class="coll-arrow">▼</div></div>
+    </div>
+    <div class="coll-body">
+      <p class="card-body">Нужна версия Plus. Pro за $200 пока не нужна.</p>
+      <ul class="blist">
+        <li><span class="term" data-tip="Thinking Model = модель с расширенным «мышлением». Она не отвечает сразу — сначала «думает» несколько секунд. Результат глубже и точнее">Thinking Model</span> — думает дольше, зато глубже</li>
+        <li><span class="term" data-tip="Deep Research = режим глубокого поиска. AI сам ищет информацию в интернете, анализирует и пишет структурированный отчет. Как аналитик за 5 минут">Deep Research</span> — глубокий автоматический ресерч</li>
+      </ul>
+      <div class="note"><span class="note-icon">💡</span><span>Лайфхак: не получается что-то на экране → скриншот → <a href="https://chatgpt.com/" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">ChatGPT</a>: «Что делать?» → план Б всегда найдется.</span></div>
+    </div>
+  </div>
+
+  <div class="card collapsible">
+    <div class="coll-header" onclick="toggleColl(this)">
+      <div class="coll-header-left"><div class="coll-num">✨</div><div class="coll-title"><a href="https://gemini.google.com" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Gemini</a> — мозг системы</div></div>
+      <div class="coll-right"><span class="tag tag-yellow">Pro</span><div class="coll-arrow">▼</div></div>
+    </div>
+    <div class="coll-body">
+      <p class="card-body"><strong>Для чего:</strong> Deep Research, создание и улучшение изображений. Загрузи обрезанное фото — дорисует. Постер для YouTube — сделает без дизайнера.</p>
+      <div class="formula"><a href="https://notebooklm.google.com" target="_blank" style="color:var(--blue);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">NotebookLM</a> = память · <a href="https://gemini.google.com" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Gemini</a> = мозг</div>
+      <div class="note"><span class="note-icon">🎁</span><span>При регистрации в Google Cloud часто дают $300 бесплатно на 3 месяца. <a href="https://gemini.google.com" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Gemini</a> Pro + <a href="https://notebooklm.google.com" target="_blank" style="color:var(--blue);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">NotebookLM</a> Pro — одна подписка Google One на двоих.</span></div>
+    </div>
+  </div>
+
+  <div class="card collapsible">
+    <div class="coll-header" onclick="toggleColl(this)">
+      <div class="coll-header-left"><div class="coll-num">🔥</div><div class="coll-title"><a href="https://notebooklm.google.com" target="_blank" style="color:var(--blue);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">NotebookLM</a> — сердце системы</div></div>
+      <div class="coll-right"><span class="tag tag-blue">Pro в <a href="https://gemini.google.com" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Gemini</a></span><div class="coll-arrow">▼</div></div>
+    </div>
+    <div class="coll-body">
+      <p class="card-body"><strong>Что это:</strong> Долгосрочная память. Все, что исследуешь в других нейронках — приходит сюда. До 300 источников в <span class="term" data-tip="Pro-версия = платная расширенная версия. Больше возможностей, лимитов, источников. Бесплатная (Free) подходит для старта, Pro — для регулярной работы">Pro-версии</span>.</p>
+      <p class="card-body"><strong>Одна кнопка → получаешь:</strong></p>
+      <ul class="blist">
+        <li>Инфографику из статьи — прямо сейчас</li>
+        <li>Подкаст — два голоса обсуждают содержание, слушаешь на ходу</li>
+        <li>MindMap, презентацию, ответы на вопросы по документу</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card collapsible">
+    <div class="coll-header" onclick="toggleColl(this)">
+      <div class="coll-header-left"><div class="coll-num">⚡</div><div class="coll-title"><a href="https://x.com/i/grok" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Grok</a>, <a href="https://claude.ai" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Claude</a>, <a href="https://www.perplexity.ai/comet" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;"><a href="https://www.perplexity.ai/comet" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Comet</a> Browser</a></div></div>
+      <div class="coll-right"><div class="coll-arrow">▼</div></div>
+    </div>
+    <div class="coll-body">
+      <div class="tool-grid">
+        <div class="tool-card">
+          <div class="tool-card-name">⚡ <a href="https://x.com/i/grok" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Grok</a></div>
+          <div class="tool-card-role">Альтернативный взгляд · xAI</div>
+          <div class="tool-card-desc">Менее «зажатая» нейронка. Прямые ответы, хорош с креативом. В некоторых странах нужен VPN.</div>
+          <div class="tags"><span class="tag tag-orange">Free / Pro</span><span class="tag tag-gray">Не обяз. Pro</span></div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-name">🎨 <a href="https://claude.ai" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Claude</a></div>
+          <div class="tool-card-role">Тексты, бизнес, вайб-кодинг</div>
+          <div class="tool-card-desc">Лучше чувствует язык, лучше пишет. Все тексты, статьи, документы. Весь <span class="term" data-tip="vibe-coding = создание сайтов и приложений через разговор с AI. Описываешь что хочешь — AI пишет код. Программирование не нужно">vibe-coding</span> курса — через него.</div>
+          <div class="tags"><span class="tag tag-yellow">Pro $20/мес</span><span class="tag tag-blue">Рекомендовано</span></div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-name">🌐 <a href="https://www.perplexity.ai/comet" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;"><a href="https://www.perplexity.ai/comet" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Comet</a> Browser</a></div>
+          <div class="tool-card-role">Исполнитель · от <a href="https://perplexity.ai" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Perplexity</a></div>
+          <div class="tool-card-desc">Браузер, который управляет страницей за тебя. Оформить визу, сравнить товары, забронировать встречу — сам. Только десктоп.</div>
+          <div class="tags"><span class="tag tag-green">Бесплатно</span><span class="tag tag-green">Обязательно</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card collapsible">
+    <div class="coll-header" onclick="toggleColl(this)">
+      <div class="coll-header-left"><div class="coll-num">📎</div><div class="coll-title">Кейс: статья за 10 минут + LinkedIn-продажи</div></div>
+      <div class="coll-right"><span class="tag tag-gray">Бонус</span><div class="coll-arrow">▼</div></div>
+    </div>
+    <div class="coll-body">
+      <p class="card-body">Реальная система. 63 шага через Cursor:</p>
+      <div class="steps-list">
+        <div class="step-item"><div class="step-dot">1</div><div class="step-text"><strong><a href="https://perplexity.ai" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Perplexity</a></strong> — ресерч, сбор источников</div></div>
+        <div class="step-item"><div class="step-dot">2</div><div class="step-text"><strong><a href="https://claude.ai" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Claude</a></strong> — пишет статью с хуком, историей, доказательной базой</div></div>
+        <div class="step-item"><div class="step-dot">3</div><div class="step-text"><span class="term" data-tip="Humanization = «очеловечивание» текста. AI специально добавляет живые фразы, неровности ритма, чтобы текст не был похож на машинный">Humanization</span> — живые формулировки, неровности ритма</div></div>
+        <div class="step-item"><div class="step-dot">4</div><div class="step-text"><strong>Проверка качества</strong> — AI проверяет по чек-листу. Ниже 8/10 → генерирует заново</div></div>
+      </div>
+      <div class="quote">«Мы пишем статьи под конкретного человека в LinkedIn — под его боль из переписки. Он даже не знает, что она написана под него. <span class="term" data-tip="конверсия = процент людей, которые сделали нужное действие (позвонили, купили, написали). Выросла конверсия = больше клиентов">Конверсия</span> в звонки выросла значительно.»</div>
+    </div>
+  </div>
+
+  <div class="card collapsible" style="border-left:3px solid var(--accent);">
+    <div class="coll-header" onclick="toggleColl(this)">
+      <div class="coll-header-left"><div class="coll-num">🔀</div><div class="coll-title">Мульти-модельный подход: один запрос → 3–5 нейронок</div></div>
+      <div class="coll-right"><span class="tag tag-yellow">Ключевое</span><div class="coll-arrow">▼</div></div>
+    </div>
+    <div class="coll-body">
+      <p class="card-body">Это главное отличие тех, кто <strong>управляет AI</strong>, от тех, кто просто им пользуется. Каждая нейронка видит мир по-своему — одни и те же данные дают разные углы. Когда ты сталкиваешь модели, ты получаешь консилиум, а не одного консультанта.</p>
+
+      <div class="formula">Один запрос → <a href="https://chatgpt.com/" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">ChatGPT</a> + <a href="https://perplexity.ai" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Perplexity</a> + <a href="https://claude.ai" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Claude</a> + <a href="https://gemini.google.com" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Gemini</a> + <a href="https://x.com/i/grok" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Grok</a> = 5 точек зрения вместо одной</div>
+
+      <div class="h3" style="margin-top:18px;">Сценарий 1: Исследование темы</div>
+      <div class="steps-list">
+        <div class="step-item"><div class="step-dot">1</div><div class="step-text"><strong><a href="https://perplexity.ai" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Perplexity</a></strong> — ищет свежие источники с реальными ссылками (факты, статистика)</div></div>
+        <div class="step-item"><div class="step-dot">2</div><div class="step-text"><strong><a href="https://chatgpt.com/" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">ChatGPT</a> Deep Research</strong> — делает структурированный аналитический отчет</div></div>
+        <div class="step-item"><div class="step-dot">3</div><div class="step-text"><strong><a href="https://gemini.google.com" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Gemini</a> Deep Research</strong> — дает третий угол зрения, часто находит то, что пропустили двое</div></div>
+        <div class="step-item"><div class="step-dot">4</div><div class="step-text"><strong><a href="https://claude.ai" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Claude</a></strong> — синтезирует все три результата в связный вывод</div></div>
+        <div class="step-item"><div class="step-dot">5</div><div class="step-text"><strong><a href="https://notebooklm.google.com" target="_blank" style="color:var(--blue);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">NotebookLM</a></strong> — сохраняет все и делает аудиопересказ для прослушивания</div></div>
+      </div>
+
+      <div class="h3" style="margin-top:18px;">Сценарий 2: Написание текста</div>
+      <div class="steps-list">
+        <div class="step-item"><div class="step-dot">1</div><div class="step-text">Даешь <strong>одно и то же задание</strong> в <a href="https://claude.ai" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Claude</a>, <a href="https://chatgpt.com/" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">ChatGPT</a> и <a href="https://x.com/i/grok" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Grok</a> параллельно</div></div>
+        <div class="step-item"><div class="step-dot">2</div><div class="step-text">Получаешь 3 разных версии текста — разные тональность, структура, акценты</div></div>
+        <div class="step-item"><div class="step-dot">3</div><div class="step-text"><strong>Берешь лучшее из каждой</strong> → просишь <a href="https://claude.ai" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Claude</a> собрать финальную версию</div></div>
+      </div>
+
+      <div class="h3" style="margin-top:18px;">Сценарий 3: Проверка решения</div>
+      <div class="steps-list">
+        <div class="step-item"><div class="step-dot">1</div><div class="step-text">Описываешь свою идею или план в <strong><a href="https://perplexity.ai" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Perplexity</a></strong> — он ищет реальные кейсы и провалы</div></div>
+        <div class="step-item"><div class="step-dot">2</div><div class="step-text"><strong><a href="https://chatgpt.com/" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">ChatGPT</a></strong> — играет роль скептика и ищет слабые места</div></div>
+        <div class="step-item"><div class="step-dot">3</div><div class="step-text"><strong><a href="https://x.com/i/grok" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Grok</a></strong> — дает прямую и часто более жесткую оценку без «дипломатии»</div></div>
+        <div class="step-item"><div class="step-dot">4</div><div class="step-text"><strong><a href="https://claude.ai" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Claude</a></strong> — на основе всей критики предлагает улучшенную версию плана</div></div>
+      </div>
+
+      <div class="note" style="margin-top:14px;">
+        <span class="note-icon">💡</span>
+        <span><strong>Практически:</strong> открой 3–4 вкладки браузера с разными нейронками. Вставь один и тот же промпт во все. Сравни ответы — разница тебя удивит.</span>
+      </div>
+
+      <div class="result-box" style="margin-top:12px;">
+        <div class="result-label">Почему это работает</div>
+        Нейронки обучались на разных данных, в разное время, с разными предпочтениями. <a href="https://chatgpt.com/" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">ChatGPT</a> чаще осторожен и структурен. <a href="https://x.com/i/grok" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Grok</a> — прямой и нестандартный. <a href="https://claude.ai" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Claude</a> — глубокий и нюансированный. <a href="https://gemini.google.com" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Gemini</a> — сильнее в актуальных данных. Ни одна из них не знает всего. Вместе — знают намного больше.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- УСТАНОВКА -->
+<section class="section" id="s-install">
+  <div class="section-eyebrow">Часть 2 · Делаем руками</div>
+  <h1 class="section-title">Установка<br><em>и настройка</em></h1>
+  <p class="section-desc">Открывай вместе со спикером и делай прямо сейчас. Шаг за шагом.</p>
+
+  <div class="card collapsible">
+    <div class="coll-header" onclick="toggleColl(this)">
+      <div class="coll-header-left"><div class="coll-num">1</div><div class="coll-title"><a href="https://ref.wisprflow.ai/konstantin-karpushin" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Wispr Flow</a> на компьютер</div></div>
+      <div class="coll-right"><span class="tag tag-green">Бесплатно</span><div class="coll-arrow">▼</div></div>
+    </div>
+    <div class="coll-body">
+      <div class="steps-list">
+        <div class="step-item"><div class="step-dot">1</div><div class="step-text">Скачать и установить <a href="https://ref.wisprflow.ai/konstantin-karpushin" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Wispr Flow</a></div></div>
+        <div class="step-item"><div class="step-dot">2</div><div class="step-text">Зарегистрироваться через Google</div></div>
+        <div class="step-item"><div class="step-dot">3</div><div class="step-text"><strong>Mac:</strong> перетащить в папку Applications → запустить</div></div>
+        <div class="step-item"><div class="step-dot">3</div><div class="step-text"><strong>Windows:</strong> запустить .exe установщик → разрешить доступ к микрофону в настройках системы → найти иконку <a href="https://ref.wisprflow.ai/konstantin-karpushin" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Wispr Flow</a> в трее (правый нижний угол)</div></div>
+        <div class="step-item"><div class="step-dot">4</div><div class="step-text">Настроить горячие клавиши (Settings → Shortcut). Рекомендуем: <code>Alt+Пробел</code> — не конфликтует с другими программами</div></div>
+        <div class="step-item"><div class="step-dot">5</div><div class="step-text">Проверить: нажать клавишу → продиктовать предложение → убедиться, что работает</div></div>
+      </div>
+      <div class="note" style="margin-top:12px;"><span class="note-icon">💡</span><span>На телефоне есть встроенный голосовой ввод — его достаточно. <a href="https://ref.wisprflow.ai/konstantin-karpushin" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Wispr Flow</a> только на компьютер.</span></div>
+      <div class="warn" style="margin-top:8px;"><span class="note-icon">⚠</span><span><strong>Windows:</strong> если микрофон не работает — Настройки → Конфиденциальность → Микрофон → разрешить доступ приложениям.</span></div>
+    </div>
+  </div>
+
+  <div class="card collapsible">
+    <div class="coll-header" onclick="toggleColl(this)">
+      <div class="coll-header-left"><div class="coll-num">2</div><div class="coll-title">VPN — зачем и как настроить</div></div>
+      <div class="coll-right"><div class="coll-arrow">▼</div></div>
+    </div>
+    <div class="coll-body">
+      <p class="card-body">Нужен, чтобы часть приложений была видна в App Store и регистрация работала без проблем. Рекомендуем <strong><a href="https://zoogvpn.com/?utm_source=zoog_affiliate&utm_medium=revshare&utm_campaign=aff6980599bb38b7&a_aid=6980599bb38b7" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">ZoogVPN</a></strong>. Есть рабочий VPN — используй свой.</p>
+      <div class="steps-list">
+        <div class="step-item"><div class="step-dot">1</div><div class="step-text">Скачать <a href="https://zoogvpn.com/?utm_source=zoog_affiliate&utm_medium=revshare&utm_campaign=aff6980599bb38b7&a_aid=6980599bb38b7" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">ZoogVPN</a> (или любой рабочий) и установить</div></div>
+        <div class="step-item"><div class="step-dot">2</div><div class="step-text">Подключиться и проверить стабильность</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card collapsible">
+    <div class="coll-header" onclick="toggleColl(this)">
+      <div class="coll-header-left"><div class="coll-num">3</div><div class="coll-title">Установка приложений на телефон</div></div>
+      <div class="coll-right"><div class="coll-arrow">▼</div></div>
+    </div>
+    <div class="coll-body">
+      <div class="steps-list">
+        <div class="step-item"><div class="step-dot">1</div><div class="step-text">Включить VPN</div></div>
+        <div class="step-item"><div class="step-dot">2</div><div class="step-text"><strong>App Store → аватар справа сверху → страна → Сингапур.</strong> Именно Сингапур — там доступно максимум приложений. Это временно.</div></div>
+        <div class="step-item"><div class="step-dot">3</div><div class="step-text">Скачать по одному: <a href="https://chatgpt.com/" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">ChatGPT</a>, <a href="https://perplexity.ai" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Perplexity</a>, <a href="https://gemini.google.com" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Gemini</a>, <a href="https://notebooklm.google.com" target="_blank" style="color:var(--blue);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">NotebookLM</a>, <a href="https://x.com/i/grok" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Grok</a></div></div>
+        <div class="step-item"><div class="step-dot">4</div><div class="step-text">Вернуть страну обратно — приложения остаются</div></div>
+      </div>
+      <div class="warn"><span class="note-icon">⚠</span><span>Если есть активные подписки — перед сменой страны нужно их отменить, потом снова подключить.</span></div>
+      <div class="note"><span class="note-icon">💡</span><span><strong><a href="https://www.perplexity.ai/comet" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;"><a href="https://www.perplexity.ai/comet" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Comet</a> Browser</a></strong> на iPhone не ставится — вместо него на телефоне используй <a href="https://perplexity.ai" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Perplexity</a>.</span></div>
+    </div>
+  </div>
+
+  <div class="card collapsible">
+    <div class="coll-header" onclick="toggleColl(this)">
+      <div class="coll-header-left"><div class="coll-num">4</div><div class="coll-title"><a href="https://aistudio.google.com/" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Google AI Studio</a> — зайти и проверить</div></div>
+      <div class="coll-right"><span class="tag tag-gray">Позже</span><div class="coll-arrow">▼</div></div>
+    </div>
+    <div class="coll-body">
+      <p class="card-body">Если зарегистрирован в <a href="https://gemini.google.com" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Gemini</a> — доступ уже есть (тот же Google-аккаунт).</p>
+      <div class="note" style="margin-bottom:12px;"><span class="note-icon">💡</span><span><strong>Зачем он нужен:</strong> AI Studio — это лаборатория, где можно напрямую работать с моделями <a href="https://gemini.google.com" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Gemini</a> через <span class="term" data-tip="API = способ соединить два приложения. Как розетка: втыкаешь — и они работают вместе. Позволяет встроить AI в свой сайт или бота">API</span>. Бесплатный доступ к мощным моделям, генерация изображений, голоса, текста. На воркшопах 3–4 будем делать через него лендинги и мини-приложения.</span></div>
+      <div class="steps-list">
+        <div class="step-item"><div class="step-dot">1</div><div class="step-text">Зайти на <code>aistudio.google.com</code></div></div>
+        <div class="step-item"><div class="step-dot">2</div><div class="step-text">Войти через Google-аккаунт</div></div>
+        <div class="step-item"><div class="step-dot">3</div><div class="step-text">Убедиться, что видишь интерфейс с моделями — достаточно на сейчас</div></div>
+        <div class="step-item"><div class="step-dot">4</div><div class="step-text">Бонус: зайди в раздел <strong>API Keys</strong> (левое меню) — там можно создать бесплатный ключ для будущих воркшопов</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card collapsible">
+    <div class="coll-header" onclick="toggleColl(this)">
+      <div class="coll-header-left"><div class="coll-num">5</div><div class="coll-title">Аккаунты для команды</div></div>
+      <div class="coll-right"><div class="coll-arrow">▼</div></div>
+    </div>
+    <div class="coll-body">
+      <ul class="blist">
+        <li><strong><a href="https://chatgpt.com/" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">ChatGPT</a>, <a href="https://claude.ai" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Claude</a>, <a href="https://perplexity.ai" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Perplexity</a></strong> — один аккаунт на 2–3 человека. Нормально работает.</li>
+        <li><strong>Cursor</strong> — один аккаунт на одного: $200 и лимит быстро выжигается.</li>
+        <li><strong><a href="https://gemini.google.com" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Gemini</a> для команды</strong> — Google Family Plan: 5 человек, ~$100/год. Выгодно.</li>
+        <li><strong>Личные аккаунты</strong> предпочтительнее для ChatGPT/Gemini/Claude — человек реально пользуется, данные его.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ПОДПИСКИ -->
+<section class="section" id="s-subscriptions">
+  <div class="section-eyebrow">Лайфхак · Экономия</div>
+  <h1 class="section-title">Подписки<br><em>дешевле</em></h1>
+  <p class="section-desc">Как получить те же подписки в 2–3 раза дешевле официальной цены. Легально.</p>
+
+  <div class="note" style="margin-bottom:16px;"><span class="note-icon">ℹ</span><span>Первый путь — платить официально. Это правильно и поддерживает разработчиков. Если есть возможность — рекомендуем так. Но есть и второй вариант.</span></div>
+
+  <div class="card collapsible">
+    <div class="coll-header" onclick="toggleColl(this)">
+      <div class="coll-header-left"><div class="coll-num">—</div><div class="coll-title">Как работать с <a href="https://www.z2u.com/r/Codebridge" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Z2U</a></div></div>
+      <div class="coll-right"><div class="coll-arrow">▼</div></div>
+    </div>
+    <div class="coll-body">
+      <p class="card-body"><a href="https://www.z2u.com/r/Codebridge" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Z2U</a> и <a href="https://gglead.org/ggsel3/?flow=10981" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">GGSEL</a> — <span class="term" data-tip="маркетплейс = площадка, где частные продавцы торгуют аккаунтами с подпиской. Продавец купил подписку дешевле через стартап-программу и перепродает тебе">маркетплейсы</span> с аккаунтами через стартап-программы, гранты, региональные условия разных стран.</p>
+      <div class="steps-list">
+        <div class="step-item"><div class="step-dot">1</div><div class="step-text">Зайти на <code>z2u.com</code>, зарегистрироваться</div></div>
+        <div class="step-item"><div class="step-dot">2</div><div class="step-text">В поиске — название инструмента, например <code><a href="https://perplexity.ai" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Perplexity</a></code></div></div>
+        <div class="step-item"><div class="step-dot">3</div><div class="step-text">Сортировка: <strong>low to high</strong></div></div>
+        <div class="step-item"><div class="step-dot">4</div><div class="step-text">Читать карточку: срок <strong>12 месяцев</strong>, написано <strong>«Private account» / «on your account»</strong>, рейтинг продавца</div></div>
+        <div class="step-item"><div class="step-dot">5</div><div class="step-text">Написать продавцу: <code>Can you activate on my account?</code> → ждать «да» → брать</div></div>
+      </div>
+      <div class="warn"><span class="note-icon">⚠</span><span><strong>Shared account — проходим мимо.</strong> Если аккаунт чужой — все накопленное уйдет вместе с ним. Только «on your account».</span></div>
+      <div class="note"><span class="note-icon">💡</span><span><a href="https://www.z2u.com/r/Codebridge" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Z2U</a> не подходит по оплате → <strong><a href="https://gglead.org/ggsel3/?flow=10981" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">GGSEL</a></strong>. Чуть проще интерфейс, те же принципы.</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Примерные цены через маркетплейс</div>
+    <div class="card-body">
+      <ul class="blist">
+        <li><strong><a href="https://perplexity.ai" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Perplexity</a> Pro</strong> — $3–7/год вместо $20/мес</li>
+        <li><strong><a href="https://chatgpt.com/" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">ChatGPT</a> Plus</strong> — дешевле официальных $20/мес</li>
+        <li><strong><a href="https://claude.ai" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Claude</a> Pro</strong> — дешевле официальных $20/мес</li>
+        <li><strong><a href="https://gemini.google.com" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Gemini</a> Pro</strong> — первый месяц часто бесплатно, входит в Google One</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ПРАКТИКА -->
+<section class="section" id="s-practice">
+  <div class="section-eyebrow">Делаем прямо сейчас</div>
+  <h1 class="section-title">Практика<br><em>сейчас</em></h1>
+  <p class="section-desc">Не смотрим — делаем. Четыре навыка, которые обещал воркшоп — отрабатываем прямо здесь.</p>
+
+  <div class="h3" style="margin-top:0;">🎤 Навык 1 — Голосовой ввод</div>
+  <div class="card" style="border-left:3px solid var(--accent);">
+    <div class="card-title">Действие 1 · <a href="https://ref.wisprflow.ai/konstantin-karpushin" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Wispr Flow</a> — первый боевой запрос</div>
+    <div class="card-body">
+      <div class="steps-list">
+        <div class="step-item"><div class="step-dot">1</div><div class="step-text">Нажать <span class="term" data-tip="горячая клавиша = сочетание кнопок для быстрого действия. Рекомендуем Alt+Пробел — не конфликтует с другими программами">горячую клавишу</span> <a href="https://ref.wisprflow.ai/konstantin-karpushin" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Wispr Flow</a></div></div>
+        <div class="step-item"><div class="step-dot">2</div><div class="step-text">Продиктовать вслух: <em>«Объясни за 3 предложения, что такое мульти-модельный подход в работе с AI»</em></div></div>
+        <div class="step-item"><div class="step-dot">3</div><div class="step-text">Вставить продиктованный текст в <a href="https://chatgpt.com/" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">ChatGPT</a> и отправить</div></div>
+        <div class="step-item"><div class="step-dot">4</div><div class="step-text">Текст получился точным? Вот так голосовой ввод работает в реальных условиях.</div></div>
+      </div>
+      <div class="note" style="margin-top:10px;"><span class="note-icon">⏱</span><span>Пауза 40 секунд</span></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="h3">🔀 Навык 2 — Один запрос → 3 нейронки параллельно</div>
+  <p style="font-size:13.5px;color:var(--text-mid);margin-bottom:14px;line-height:1.6;">Это главный навык воркшопа. Открой 3 вкладки и сделай прямо сейчас.</p>
+
+  <div class="card" style="border-left:3px solid var(--green);background:linear-gradient(135deg,rgba(34,197,94,0.05),rgba(34,197,94,0.02));">
+    <div class="card-title" style="color:var(--green);">Действие 2 · Мульти-модельный запрос</div>
+    <div class="card-body">
+      <p style="margin-bottom:12px;">Скопируй промпт ниже и вставь <strong>одновременно</strong> в три разные нейронки:</p>
+      <div class="formula" style="font-size:13px;line-height:1.6;">Ты — AI-маркетолог. Назови 3 конкретных способа, как AI может сэкономить время в [твоя маркетинговая задача]. Каждый способ — одно предложение с конкретным инструментом.</div>
+      <p style="font-size:12.5px;color:var(--text-dim);margin:8px 0 14px;">(замени [твоя задача] на своё — контент, реклама, SMM, email-маркетинг, аналитика и т.д.)</p>
+      <div class="steps-list">
+        <div class="step-item"><div class="step-dot" style="background:var(--blue-dim);border-color:var(--blue-border);color:var(--blue);">1</div><div class="step-text">Вкладка 1: <strong><a href="https://chatgpt.com/" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">ChatGPT</a></strong> — вставить и отправить</div></div>
+        <div class="step-item"><div class="step-dot" style="background:var(--green-dim);border-color:var(--green-border);color:var(--green);">2</div><div class="step-text">Вкладка 2: <strong><a href="https://claude.ai" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Claude</a></strong> — вставить и отправить</div></div>
+        <div class="step-item"><div class="step-dot" style="background:var(--orange-dim);border-color:var(--orange-border);color:var(--orange);">3</div><div class="step-text">Вкладка 3: <strong><a href="https://perplexity.ai" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Perplexity</a></strong> или <strong><a href="https://gemini.google.com" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Gemini</a></strong> — вставить и отправить</div></div>
+        <div class="step-item"><div class="step-dot">4</div><div class="step-text">Сравни три ответа — они разные. Вот почему один <a href="https://chatgpt.com/" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">ChatGPT</a> — это не система.</div></div>
+      </div>
+      <div class="note" style="margin-top:12px;"><span class="note-icon">⏱</span><span>Пауза 2–3 минуты</span></div>
+      <div class="result-box" style="margin-top:12px;">
+        <div class="result-label">Что ты только что сделал</div>
+        Это мульти-модельный подход в деле. <a href="https://chatgpt.com/" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">ChatGPT</a> — структурный и осторожный. <a href="https://claude.ai" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Claude</a> — глубокий и нюансированный. <a href="https://perplexity.ai" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Perplexity</a> — с реальными источниками. Три разных угла на одну задачу вместо одного.
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="h3">🔥 Навык 3 — <a href="https://notebooklm.google.com" target="_blank" style="color:var(--blue);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">NotebookLM</a>: личная AI-память</div>
+  <div class="card" style="border-left:3px solid var(--accent);">
+    <div class="card-title">Действие 3 · Первый блокнот и аудиопересказ</div>
+    <div class="card-body">
+      <div class="steps-list">
+        <div class="step-item"><div class="step-dot">1</div><div class="step-text">Открыть <code>notebooklm.google.com</code></div></div>
+        <div class="step-item"><div class="step-dot">2</div><div class="step-text">Нажать «Новый блокнот» → добавить источник — вставить ссылку на любую статью</div></div>
+        <div class="step-item"><div class="step-dot">3</div><div class="step-text">Нажать кнопку <strong>Audio Overview</strong> — подождать ~30 секунд</div></div>
+        <div class="step-item"><div class="step-dot">4</div><div class="step-text">Нажать Play и послушать 1 минуту — два голоса обсуждают содержание твоей статьи</div></div>
+        <div class="step-item"><div class="step-dot">5</div><div class="step-text">Задать вопрос в чате: <em>«Какой главный вывод этой статьи?»</em></div></div>
+      </div>
+      <div class="note" style="margin-top:12px;"><span class="note-icon">⏱</span><span>Пауза 2 минуты</span></div>
+      <div class="result-box" style="margin-top:12px;">
+        <div class="result-label">Что только что произошло</div>
+        Ты создал свою AI-память и услышал аудиопересказ голосом. Это — инструмент, о котором большинство людей даже не знает.
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="h3">🌐 Навык 4 — <a href="https://www.perplexity.ai/comet" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Comet</a>: браузер-исполнитель</div>
+  <div class="card" style="border-left:3px solid var(--accent);">
+    <div class="card-title">Действие 4 · Первое реальное задание <a href="https://www.perplexity.ai/comet" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Comet</a></div>
+    <div class="card-body">
+      <div class="steps-list">
+        <div class="step-item"><div class="step-dot">1</div><div class="step-text">Открыть <a href="https://www.perplexity.ai/comet" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;"><a href="https://www.perplexity.ai/comet" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Comet</a> Browser</a></div></div>
+        <div class="step-item"><div class="step-dot">2</div><div class="step-text">Нажать на иконку ассистента (обычно справа внизу или в боковой панели)</div></div>
+        <div class="step-item"><div class="step-dot">3</div><div class="step-text">Написать или продиктовать: <em>«Найди топ-3 статьи об AI-инструментах для бизнеса за последний месяц»</em></div></div>
+        <div class="step-item"><div class="step-dot">4</div><div class="step-text">Наблюдай — <a href="https://www.perplexity.ai/comet" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Comet</a> сам открывает страницы, ищет и возвращает результат. Ты ничего не делал.</div></div>
+      </div>
+      <div class="note" style="margin-top:12px;"><span class="note-icon">⏱</span><span>Пауза 1 минута</span></div>
+    </div>
+  </div>
+
+  <div class="result-box" style="margin-top:16px;background:rgba(34,197,94,0.06);border-color:var(--green-border);border-left-color:var(--green);">
+    <div class="result-label" style="color:var(--green);">Итог практики — ты это сделал</div>
+    Работал голосом. Запустил один промпт в три нейронки параллельно и увидел разницу. Создал AI-память в <a href="https://notebooklm.google.com" target="_blank" style="color:var(--blue);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">NotebookLM</a> и услышал аудиопересказ. Дал <a href="https://www.perplexity.ai/comet" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Comet</a> реальное задание. Это не теория — это твой рабочий инструментарий.
+  </div>
+</section>
+
+<!-- ЗАДАНИЕ -->
+<section class="section" id="s-homework">
+  <div class="section-eyebrow">Задание для внедрения</div>
+  <h1 class="section-title">Задание<br><em>на сегодня</em></h1>
+  <p class="section-desc">Сделай это сегодня вечером или завтра утром. Воркшоп никуда не пропадает — возвращайся и повторяй любое действие пошагово.</p>
+
+  <div class="note" style="margin-bottom:16px;">
+    <span class="note-icon">😌</span>
+    <span>Не нужно делать все за один вечер. Красные пункты — основа, без них следующий воркшоп будет сложнее. Белые — бонус, если останется время и желание.</span>
+  </div>
+
+  <div class="dz-group">
+    <div class="dz-group-header"><div class="dz-group-label red">🔴 Обязательно — Техническая база</div></div>
+    <div class="dz-group-body">
+      <div class="checklist">
+        <div class="check-item"><div class="check-box red"></div><div>VPN: установить и проверить стабильность соединения</div></div>
+        <div class="check-item"><div class="check-box red"></div><div>Разобраться, как менять страну в App Store / Google Play</div></div>
+        <div class="check-item"><div class="check-box red"></div><div><a href="https://chatgpt.com/" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">ChatGPT</a> на телефоне — работает без ошибок</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dz-group">
+    <div class="dz-group-header"><div class="dz-group-label red">🔴 Обязательно — Компьютер</div></div>
+    <div class="dz-group-body">
+      <div class="checklist">
+        <div class="check-item"><div class="check-box red"></div><div><a href="https://ref.wisprflow.ai/konstantin-karpushin" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Wispr Flow</a>: установить → продиктовать первый текст → убедиться, что работает</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dz-group">
+    <div class="dz-group-header"><div class="dz-group-label red">🔴 Обязательно — Чек-лист инструментов</div></div>
+    <div class="dz-group-body">
+      <p style="font-size:12.5px;color:var(--text-dim);margin-bottom:10px;">По каждому проверить: вход работает, голосовой ввод есть, ошибок нет.</p>
+      <div class="checklist">
+        <div class="check-item"><div class="check-box red"></div><div><a href="https://chatgpt.com/" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">ChatGPT</a> Plus</div></div>
+        <div class="check-item"><div class="check-box red"></div><div><a href="https://perplexity.ai" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Perplexity</a> Pro — оформить подписку</div></div>
+        <div class="check-item"><div class="check-box red"></div><div><a href="https://gemini.google.com" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Gemini</a> Pro — оформить подписку</div></div>
+        <div class="check-item"><div class="check-box red"></div><div><a href="https://aistudio.google.com/" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Google AI Studio</a> — зайти, убедиться что открывается</div></div>
+        <div class="check-item"><div class="check-box red"></div><div><a href="https://notebooklm.google.com" target="_blank" style="color:var(--blue);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">NotebookLM</a> — особое внимание</div></div>
+        <div class="check-item"><div class="check-box red"></div><div><a href="https://x.com/i/grok" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Grok</a></div></div>
+        <div class="check-item"><div class="check-box red"></div><div><a href="https://www.perplexity.ai/comet" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;"><a href="https://www.perplexity.ai/comet" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Comet</a> Browser</a> — опционально</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dz-group">
+    <div class="dz-group-header"><div class="dz-group-label gray">⚪ Практика — <a href="https://notebooklm.google.com" target="_blank" style="color:var(--blue);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">NotebookLM</a></div></div>
+    <div class="dz-group-body">
+      <div class="checklist">
+        <div class="check-item"><div class="check-box"></div><div>Загрузить любой файл и изучить интерфейс</div></div>
+        <div class="check-item"><div class="check-box"></div><div>Протестировать функцию аудиопересказа</div></div>
+        <div class="check-item"><div class="check-box"></div><div>Загрузить текст и задать вопросы по нему</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dz-group">
+    <div class="dz-group-header"><div class="dz-group-label gray">⚪ <a href="https://claude.ai" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Claude</a> Pro — желательно</div></div>
+    <div class="dz-group-body">
+      <div class="checklist">
+        <div class="check-item"><div class="check-box"></div><div><a href="https://claude.ai" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Claude</a> Pro — оформить ($20/мес официально или через <a href="https://www.z2u.com/r/Codebridge" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Z2U</a>)</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dz-group">
+    <div class="dz-group-header"><div class="dz-group-label gray">⚪ Мульти-модельный подход — попробовать на своей задаче</div></div>
+    <div class="dz-group-body">
+      <p style="font-size:12.5px;color:var(--text-dim);margin-bottom:10px;">Возьми любую реальную задачу из своей работы и пропусти ее через 3 нейронки одновременно.</p>
+      <div class="checklist">
+        <div class="check-item"><div class="check-box"></div><div>Выбрать задачу: написать пост, придумать идею, проанализировать ситуацию — что угодно</div></div>
+        <div class="check-item"><div class="check-box"></div><div>Отправить <strong>один промпт</strong> в <a href="https://chatgpt.com/" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">ChatGPT</a>, <a href="https://perplexity.ai" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Perplexity</a> и <a href="https://claude.ai" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Claude</a> параллельно</div></div>
+        <div class="check-item"><div class="check-box"></div><div>Сравнить три ответа — выделить лучшее из каждого</div></div>
+        <div class="check-item"><div class="check-box"></div><div>Попросить <a href="https://claude.ai" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Claude</a> собрать финальную версию на основе всех трех</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ПАМЯТКА -->
+<section class="section" id="s-memo">
+  <div class="section-eyebrow">Все ссылки в одном месте</div>
+  <h1 class="section-title">Памятка<br><em>по инструментам</em></h1>
+  <p class="section-desc">Все сервисы курса со ссылками, рекомендованными версиями и инструкцией — что куда устанавливать. Возвращайся сюда когда нужно.</p>
+
+  <!-- МАРКЕТПЛЕЙСЫ -->
+  <div class="h3" style="margin-top:0;">💳 Маркетплейсы подписок</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-bottom:8px;">
+
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:14px;color:#fff;"><a href="https://www.z2u.com/r/Codebridge" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Z2U</a></div>
+        <span class="tag tag-yellow">Маркетплейс</span>
+      </div>
+      <div style="font-size:12.5px;color:var(--text-dim);line-height:1.5;">Маркетплейс для покупки цифровых аккаунтов и подписок.</div>
+      <div class="note" style="margin:0;padding:10px 12px;"><span class="note-icon">📋</span><span><strong>Что делать:</strong> зарегистрироваться. При регистрации используй код <code>karpushin</code> для бонуса.</span></div>
+      <a href="https://www.z2u.com/r/Codebridge" target="_blank" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--accent-dim);border:1px solid var(--accent-border);border-radius:7px;color:var(--accent);font-size:12px;font-weight:600;text-decoration:none;margin-top:4px;transition:background 0.15s;" onmouseover="this.style.background='rgba(250,204,21,0.22)'" onmouseout="this.style.background='var(--accent-dim)'">Открыть Z2U →</a>
+    </div>
+
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:14px;color:#fff;"><a href="https://gglead.org/ggsel3/?flow=10981" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">GGSEL</a></div>
+        <span class="tag tag-yellow">Маркетплейс</span>
+      </div>
+      <div style="font-size:12.5px;color:var(--text-dim);line-height:1.5;">Платформа для покупки цифровых товаров и аккаунтов с быстрой доставкой.</div>
+      <div class="note" style="margin:0;padding:10px 12px;"><span class="note-icon">📋</span><span><strong>Что делать:</strong> зарегистрироваться. Пригодится в будущем.</span></div>
+      <a href="https://gglead.org/ggsel3/?flow=10981" target="_blank" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--accent-dim);border:1px solid var(--accent-border);border-radius:7px;color:var(--accent);font-size:12px;font-weight:600;text-decoration:none;margin-top:4px;transition:background 0.15s;" onmouseover="this.style.background='rgba(250,204,21,0.22)'" onmouseout="this.style.background='var(--accent-dim)'">Открыть GGSEL →</a>
+    </div>
+
+  </div>
+
+  <!-- БАЗОВЫЕ ИНСТРУМЕНТЫ -->
+  <div class="h3">⚙️ Базовые инструменты</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-bottom:8px;">
+
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+        <div style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:14px;color:#fff;"><a href="https://ref.wisprflow.ai/konstantin-karpushin" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Wispr Flow</a></div>
+        <span class="tag tag-green">Бесплатно</span>
+      </div>
+      <div style="font-size:12.5px;color:var(--text-dim);line-height:1.5;">Голосовой ввод — превращает речь в текст быстрее клавиатуры. Скорость работы с AI ×3.</div>
+      <div style="font-size:12px;display:flex;flex-direction:column;gap:4px;">
+        <div style="display:flex;gap:6px;align-items:center;"><span style="color:var(--text-dim);">📍</span><span style="color:var(--text-mid);">Устанавливаем: <strong style="color:var(--text);">на компьютер</strong> (Windows или Mac)</span></div>
+        <div style="display:flex;gap:6px;align-items:center;"><span style="color:var(--text-dim);">💰</span><span style="color:var(--text-mid);">Версия: <strong style="color:var(--green);">Бесплатная (Basic)</strong> или Pro $15/мес, либо через <a href="https://gglead.org/ggsel3/?flow=10981" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">GGSEL</a> $26/год</span></div>
+      </div>
+      <a href="https://ref.wisprflow.ai/konstantin-karpushin" target="_blank" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--green-dim);border:1px solid var(--green-border);border-radius:7px;color:var(--green);font-size:12px;font-weight:600;text-decoration:none;margin-top:4px;transition:background 0.15s;" onmouseover="this.style.background='rgba(34,197,94,0.2)'" onmouseout="this.style.background='var(--green-dim)'">Скачать Wispr Flow →</a>
+    </div>
+
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+        <div style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:14px;color:#fff;"><a href="https://zoogvpn.com/?utm_source=zoog_affiliate&utm_medium=revshare&utm_campaign=aff6980599bb38b7&a_aid=6980599bb38b7" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">ZoogVPN</a></div>
+        <span class="tag tag-yellow">Платно</span>
+      </div>
+      <div style="font-size:12.5px;color:var(--text-dim);line-height:1.5;">VPN для обхода региональных ограничений при установке приложений.</div>
+      <div style="font-size:12px;display:flex;flex-direction:column;gap:4px;">
+        <div style="display:flex;gap:6px;align-items:center;"><span style="color:var(--text-dim);">📍</span><span style="color:var(--text-mid);">Устанавливаем: <strong style="color:var(--text);">компьютер + телефон</strong></span></div>
+        <div style="display:flex;gap:6px;align-items:center;"><span style="color:var(--text-dim);">💰</span><span style="color:var(--text-mid);">$39.99/год или $59.99 за 27 месяцев</span></div>
+      </div>
+      <div class="note" style="margin:0;padding:8px 12px;font-size:12px;"><span class="note-icon">💡</span><span>Живешь в Украине, Европе, США, Канаде или Австралии — VPN скорее всего не нужен.</span></div>
+      <a href="https://zoogvpn.com/?utm_source=zoog_affiliate&utm_medium=revshare&utm_campaign=aff6980599bb38b7&a_aid=6980599bb38b7" target="_blank" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--accent-dim);border:1px solid var(--accent-border);border-radius:7px;color:var(--accent);font-size:12px;font-weight:600;text-decoration:none;margin-top:4px;transition:background 0.15s;" onmouseover="this.style.background='rgba(250,204,21,0.22)'" onmouseout="this.style.background='var(--accent-dim)'">Скачать ZoogVPN →</a>
+    </div>
+
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+        <div style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:14px;color:#fff;">Crypto Wallet</div>
+        <span class="tag tag-green">Бесплатно</span>
+      </div>
+      <div style="font-size:12.5px;color:var(--text-dim);line-height:1.5;">Кошелек для оплаты криптовалютой без участия банков. Работает прямо в Telegram.</div>
+      <div style="font-size:12px;display:flex;flex-direction:column;gap:4px;">
+        <div style="display:flex;gap:6px;align-items:center;"><span style="color:var(--text-dim);">📍</span><span style="color:var(--text-mid);">Устанавливать не нужно — <strong style="color:var(--text);">работает в Telegram</strong></span></div>
+      </div>
+      <a href="https://t.me/cryptowallebot" target="_blank" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--blue-dim);border:1px solid var(--blue-border);border-radius:7px;color:var(--blue);font-size:12px;font-weight:600;text-decoration:none;margin-top:4px;transition:background 0.15s;" onmouseover="this.style.background='rgba(59,130,246,0.2)'" onmouseout="this.style.background='var(--blue-dim)'">Открыть в Telegram →</a>
+    </div>
+
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+        <div style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:14px;color:#fff;"><a href="https://www.perplexity.ai/comet" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;"><a href="https://www.perplexity.ai/comet" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Comet</a> Browser</a></div>
+        <span class="tag tag-green">Бесплатно</span>
+      </div>
+      <div style="font-size:12.5px;color:var(--text-dim);line-height:1.5;">AI-браузер-исполнитель — делает задания в интернете за тебя.</div>
+      <div style="font-size:12px;display:flex;flex-direction:column;gap:4px;">
+        <div style="display:flex;gap:6px;align-items:center;"><span style="color:var(--text-dim);">📍</span><span style="color:var(--text-mid);">Устанавливаем: <strong style="color:var(--text);">на компьютер</strong> (Windows или Mac)</span></div>
+        <div style="display:flex;gap:6px;align-items:center;"><span style="color:var(--text-dim);">💰</span><span style="color:var(--text-mid);"><strong style="color:var(--green);">Бесплатно</strong></span></div>
+      </div>
+      <a href="https://www.perplexity.ai/comet" target="_blank" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--green-dim);border:1px solid var(--green-border);border-radius:7px;color:var(--green);font-size:12px;font-weight:600;text-decoration:none;margin-top:4px;transition:background 0.15s;" onmouseover="this.style.background='rgba(34,197,94,0.2)'" onmouseout="this.style.background='var(--green-dim)'">Скачать Comet →</a>
+    </div>
+
+  </div>
+
+  <!-- AI НЕЙРОНКИ -->
+  <div class="h3">🧠 AI-нейронки</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-bottom:8px;">
+
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+        <div style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:14px;color:#fff;"><a href="https://chatgpt.com/" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">ChatGPT</a></div>
+        <span class="tag tag-yellow">Plus $20/мес</span>
+      </div>
+      <div style="font-size:12.5px;color:var(--text-dim);line-height:1.5;">Универсальный AI — общение, идеи, анализ, код, обучение. База стека.</div>
+      <div style="font-size:12px;display:flex;flex-direction:column;gap:4px;">
+        <div style="display:flex;gap:6px;align-items:center;"><span style="color:var(--text-dim);">📍</span><span style="color:var(--text-mid);">Устанавливаем: <strong style="color:var(--text);">на телефон</strong></span></div>
+        <div style="display:flex;gap:6px;align-items:center;"><span style="color:var(--text-dim);">💰</span><span style="color:var(--text-mid);">Plus $20/мес или через <a href="https://www.z2u.com/r/Codebridge" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Z2U</a> дешевле</span></div>
+      </div>
+      <a href="https://chatgpt.com/" target="_blank" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--accent-dim);border:1px solid var(--accent-border);border-radius:7px;color:var(--accent);font-size:12px;font-weight:600;text-decoration:none;margin-top:4px;transition:background 0.15s;" onmouseover="this.style.background='rgba(250,204,21,0.22)'" onmouseout="this.style.background='var(--accent-dim)'">Открыть ChatGPT →</a>
+    </div>
+
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+        <div style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:14px;color:#fff;">Google <a href="https://gemini.google.com" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Gemini</a></div>
+        <span class="tag tag-yellow">AI Pro $19.99/мес</span>
+      </div>
+      <div style="font-size:12.5px;color:var(--text-dim);line-height:1.5;">Мозг системы — Deep Research, генерация изображений, работа с текстом и кодом.</div>
+      <div style="font-size:12px;display:flex;flex-direction:column;gap:4px;">
+        <div style="display:flex;gap:6px;align-items:center;"><span style="color:var(--text-dim);">📍</span><span style="color:var(--text-mid);">Устанавливаем: <strong style="color:var(--text);">на телефон</strong></span></div>
+        <div style="display:flex;gap:6px;align-items:center;"><span style="color:var(--text-dim);">💰</span><span style="color:var(--text-mid);">Google AI Pro $19.99/мес — включает <a href="https://notebooklm.google.com" target="_blank" style="color:var(--blue);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">NotebookLM</a> Pro</span></div>
+      </div>
+      <a href="https://gemini.google.com" target="_blank" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--accent-dim);border:1px solid var(--accent-border);border-radius:7px;color:var(--accent);font-size:12px;font-weight:600;text-decoration:none;margin-top:4px;transition:background 0.15s;" onmouseover="this.style.background='rgba(250,204,21,0.22)'" onmouseout="this.style.background='var(--accent-dim)'">Открыть Gemini →</a>
+    </div>
+
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+        <div style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:14px;color:#fff;"><a href="https://notebooklm.google.com" target="_blank" style="color:var(--blue);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">NotebookLM</a></div>
+        <span class="tag tag-blue">В составе <a href="https://gemini.google.com" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Gemini</a></span>
+      </div>
+      <div style="font-size:12.5px;color:var(--text-dim);line-height:1.5;">AI-память — анализирует твои документы, отвечает по ним, делает аудиопересказы.</div>
+      <div style="font-size:12px;display:flex;flex-direction:column;gap:4px;">
+        <div style="display:flex;gap:6px;align-items:center;"><span style="color:var(--text-dim);">📍</span><span style="color:var(--text-mid);">Устанавливаем: <strong style="color:var(--text);">на телефон</strong></span></div>
+        <div style="display:flex;gap:6px;align-items:center;"><span style="color:var(--text-dim);">💰</span><span style="color:var(--green);">Уже входит в Google AI Pro</span></div>
+      </div>
+      <a href="https://notebooklm.google.com" target="_blank" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--blue-dim);border:1px solid var(--blue-border);border-radius:7px;color:var(--blue);font-size:12px;font-weight:600;text-decoration:none;margin-top:4px;transition:background 0.15s;" onmouseover="this.style.background='rgba(59,130,246,0.2)'" onmouseout="this.style.background='var(--blue-dim)'">Открыть NotebookLM →</a>
+    </div>
+
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+        <div style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:14px;color:#fff;"><a href="https://claude.ai" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Claude</a></div>
+        <span class="tag tag-yellow">Pro $20/мес</span>
+      </div>
+      <div style="font-size:12.5px;color:var(--text-dim);line-height:1.5;">Сильная в логике, длинных текстах и аккуратных рассуждениях. Лучший для бизнес-текстов и vibe-coding.</div>
+      <div style="font-size:12px;display:flex;flex-direction:column;gap:4px;">
+        <div style="display:flex;gap:6px;align-items:center;"><span style="color:var(--text-dim);">📍</span><span style="color:var(--text-mid);">Устанавливаем: <strong style="color:var(--text);">на телефон</strong></span></div>
+        <div style="display:flex;gap:6px;align-items:center;"><span style="color:var(--text-dim);">💰</span><span style="color:var(--text-mid);">Pro $20/мес или через <a href="https://www.z2u.com/r/Codebridge" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Z2U</a> дешевле</span></div>
+      </div>
+      <a href="https://claude.ai" target="_blank" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--accent-dim);border:1px solid var(--accent-border);border-radius:7px;color:var(--accent);font-size:12px;font-weight:600;text-decoration:none;margin-top:4px;transition:background 0.15s;" onmouseover="this.style.background='rgba(250,204,21,0.22)'" onmouseout="this.style.background='var(--accent-dim)'">Открыть Claude →</a>
+    </div>
+
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+        <div style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:14px;color:#fff;"><a href="https://perplexity.ai" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Perplexity</a></div>
+        <span class="tag tag-yellow">Pro $200/год</span>
+      </div>
+      <div style="font-size:12.5px;color:var(--text-dim);line-height:1.5;">AI-поисковик — исследования и быстрый ресерч с реальными источниками. Исследователь №1.</div>
+      <div style="font-size:12px;display:flex;flex-direction:column;gap:4px;">
+        <div style="display:flex;gap:6px;align-items:center;"><span style="color:var(--text-dim);">📍</span><span style="color:var(--text-mid);">Устанавливаем: <strong style="color:var(--text);">на телефон</strong></span></div>
+        <div style="display:flex;gap:6px;align-items:center;"><span style="color:var(--text-dim);">💰</span><span style="color:var(--text-mid);">$200/год официально или <strong style="color:var(--green);">$3–7/год через <a href="https://www.z2u.com/r/Codebridge" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Z2U</a></strong></span></div>
+      </div>
+      <a href="https://perplexity.ai" target="_blank" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--accent-dim);border:1px solid var(--accent-border);border-radius:7px;color:var(--accent);font-size:12px;font-weight:600;text-decoration:none;margin-top:4px;transition:background 0.15s;" onmouseover="this.style.background='rgba(250,204,21,0.22)'" onmouseout="this.style.background='var(--accent-dim)'">Открыть Perplexity →</a>
+    </div>
+
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+        <div style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:14px;color:#fff;"><a href="https://x.com/i/grok" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Grok</a></div>
+        <span class="tag tag-green">Бесплатно</span>
+      </div>
+      <div style="font-size:12.5px;color:var(--text-dim);line-height:1.5;">Менее «зажатый» AI — прямые ответы, тексты, генерация видео с актуальными данными.</div>
+      <div style="font-size:12px;display:flex;flex-direction:column;gap:4px;">
+        <div style="display:flex;gap:6px;align-items:center;"><span style="color:var(--text-dim);">📍</span><span style="color:var(--text-mid);">Устанавливаем: <strong style="color:var(--text);">на телефон</strong></span></div>
+        <div style="display:flex;gap:6px;align-items:center;"><span style="color:var(--text-dim);">💰</span><span style="color:var(--green);">Бесплатная версия достаточна для старта</span></div>
+      </div>
+      <a href="https://x.com/i/grok" target="_blank" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--green-dim);border:1px solid var(--green-border);border-radius:7px;color:var(--green);font-size:12px;font-weight:600;text-decoration:none;margin-top:4px;transition:background 0.15s;" onmouseover="this.style.background='rgba(34,197,94,0.2)'" onmouseout="this.style.background='var(--green-dim)'">Открыть Grok →</a>
+    </div>
+
+  </div>
+
+  <!-- ЛАБОРАТОРИЯ -->
+  <div class="h3">🔬 Лаборатория (для следующих воркшопов)</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-bottom:24px;">
+
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;opacity:0.85;">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+        <div style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:14px;color:#fff;"><a href="https://aistudio.google.com/" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Google AI Studio</a></div>
+        <span class="tag tag-gray">Позже</span>
+      </div>
+      <div style="font-size:12.5px;color:var(--text-dim);line-height:1.5;">Платформа для работы с <a href="https://gemini.google.com" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Gemini</a> через API. Лендинги, приложения, прототипы на 3–4 воркшопе.</div>
+      <div style="font-size:12px;display:flex;flex-direction:column;gap:4px;">
+        <div style="display:flex;gap:6px;align-items:center;"><span style="color:var(--text-dim);">📋</span><span style="color:var(--text-mid);">Что делать сейчас: <strong style="color:var(--text);">просто зарегистрироваться</strong></span></div>
+        <div style="display:flex;gap:6px;align-items:center;"><span style="color:var(--text-dim);">💰</span><span style="color:var(--green);">Бесплатно</span></div>
+      </div>
+      <a href="https://aistudio.google.com/" target="_blank" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--gray-dim);border:1px solid var(--gray-border);border-radius:7px;color:var(--text-mid);font-size:12px;font-weight:600;text-decoration:none;margin-top:4px;transition:background 0.15s;" onmouseover="this.style.background='rgba(107,114,128,0.25)'" onmouseout="this.style.background='var(--gray-dim)'">Открыть AI Studio →</a>
+    </div>
+
+  </div>
+
+  <!-- БЫСТРАЯ ТАБЛИЦА -->
+  <div class="h3">📋 Быстрая сводка — что куда ставить</div>
+  <div class="table-wrap" style="margin-bottom:0;">
+    <table class="stack">
+      <thead>
+        <tr>
+          <th>Инструмент</th>
+          <th>Компьютер</th>
+          <th>Телефон</th>
+          <th>Версия</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="td-tool"><a href="https://ref.wisprflow.ai/konstantin-karpushin" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Wispr Flow</a></td><td><span style="color:var(--green);">✓</span></td><td><span style="color:var(--text-dim);">—</span></td><td><span class="tag tag-green">Бесплатно</span></td></tr>
+        <tr><td class="td-tool"><a href="https://zoogvpn.com/?utm_source=zoog_affiliate&utm_medium=revshare&utm_campaign=aff6980599bb38b7&a_aid=6980599bb38b7" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">ZoogVPN</a></td><td><span style="color:var(--green);">✓</span></td><td><span style="color:var(--green);">✓</span></td><td><span class="tag tag-yellow">$39.99/год</span></td></tr>
+        <tr><td class="td-tool"><a href="https://chatgpt.com/" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">ChatGPT</a></td><td><span style="color:var(--text-dim);">браузер</span></td><td><span style="color:var(--green);">✓</span></td><td><span class="tag tag-yellow">Plus $20/мес</span></td></tr>
+        <tr><td class="td-tool"><a href="https://gemini.google.com" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Gemini</a></td><td><span style="color:var(--text-dim);">браузер</span></td><td><span style="color:var(--green);">✓</span></td><td><span class="tag tag-yellow">AI Pro $19.99/мес</span></td></tr>
+        <tr><td class="td-tool"><a href="https://notebooklm.google.com" target="_blank" style="color:var(--blue);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">NotebookLM</a></td><td><span style="color:var(--text-dim);">браузер</span></td><td><span style="color:var(--green);">✓</span></td><td><span class="tag tag-blue">В составе <a href="https://gemini.google.com" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Gemini</a></span></td></tr>
+        <tr><td class="td-tool"><a href="https://claude.ai" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Claude</a></td><td><span style="color:var(--text-dim);">браузер</span></td><td><span style="color:var(--green);">✓</span></td><td><span class="tag tag-yellow">Pro $20/мес</span></td></tr>
+        <tr><td class="td-tool"><a href="https://perplexity.ai" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Perplexity</a></td><td><span style="color:var(--text-dim);">браузер</span></td><td><span style="color:var(--green);">✓</span></td><td><span class="tag tag-yellow">Pro / <a href="https://www.z2u.com/r/Codebridge" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Z2U</a> $3–7/год</span></td></tr>
+        <tr><td class="td-tool"><a href="https://x.com/i/grok" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Grok</a></td><td><span style="color:var(--text-dim);">браузер</span></td><td><span style="color:var(--green);">✓</span></td><td><span class="tag tag-green">Бесплатно</span></td></tr>
+        <tr><td class="td-tool"><a href="https://www.perplexity.ai/comet" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;"><a href="https://www.perplexity.ai/comet" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Comet</a> Browser</a></td><td><span style="color:var(--green);">✓</span></td><td><span style="color:var(--text-dim);">—</span></td><td><span class="tag tag-green">Бесплатно</span></td></tr>
+        <tr><td class="td-tool">Crypto Wallet</td><td><span style="color:var(--text-dim);">—</span></td><td><span style="color:var(--text-dim);">Telegram</span></td><td><span class="tag tag-green">Бесплатно</span></td></tr>
+        <tr><td class="td-tool"><a href="https://aistudio.google.com/" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Google AI Studio</a></td><td><span style="color:var(--text-dim);">браузер</span></td><td><span style="color:var(--text-dim);">—</span></td><td><span class="tag tag-gray">Позже</span></td></tr>
+        <tr><td class="td-tool"><a href="https://www.z2u.com/r/Codebridge" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Z2U</a> / <a href="https://gglead.org/ggsel3/?flow=10981" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">GGSEL</a></td><td><span style="color:var(--text-dim);">браузер</span></td><td><span style="color:var(--text-dim);">—</span></td><td><span class="tag tag-gray">Регистрация</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ЧТО ДАЛЬШЕ -->
+<section class="section" id="s-next">
+  <div class="section-eyebrow">AI-маркетолог · Воркшоп №2</div>
+  <h1 class="section-title">Что<br><em>дальше</em></h1>
+  <p class="section-desc">Стек настроен. Следующий шаг — научиться ставить маркетинговые задачи нейронкам правильно.</p>
+
+  <div class="card" style="border-left:3px solid var(--accent);margin-bottom:20px;">
+    <div class="card-title">Что будет на воркшопе №2</div>
+    <div class="card-body">
+      <ul class="blist">
+        <li><strong><span class="term" data-tip="промпт-инжиниринг = умение правильно составлять запросы к AI. Чем точнее формулируешь — тем лучше результат. Учимся на воркшопе №2">промпт-инжиниринг</span></strong> — как ставить маркетинговые задачи нейронкам</li>
+        <li>Формула промпта: <strong>Роль + Контекст + Задача</strong> <span class="term" data-tip='Пример: "Ты — AI-маркетолог (роль). Я продаю онлайн-курс для предпринимателей (контекст). Напиши пост для Instagram (задача)." Такой промпт даст в 5 раз лучший результат'>как это работает?</span></li>
+        <li><span class="term" data-tip="0.8 × 0.8 × 0.8 × 0.8 = 0.41. Каждый размытый шаг умножает ошибку. Один точный промпт лучше, чем четыре приблизительных">Почему 4 шага по 80% точности дают на выходе всего 41%</span> — и как это исправить</li>
+        <li>Боевой режим — строим реальные маркетинговые цепочки: контент, реклама, ресёрч</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="quote">«Стек настроен — отлично. Но прямо сейчас каждый инструмент работает как маркетолог, которому ты плохо объясняешь задачу. На следующем воркшопе учимся ставить задачи правильно — вот тогда твой AI-стек заработает в полную силу.»</div>
+
+  <div class="divider"></div>
+  <div class="h3">Твое утро через несколько недель</div>
+  <div class="card">
+    <div class="card-body">
+      <p>Просыпаешься. <a href="https://perplexity.ai" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Perplexity</a> уже собрал тренды и новости по твоей нише за последние 5 дней. Открываешь <a href="https://notebooklm.google.com" target="_blank" style="color:var(--blue);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">NotebookLM</a> — за 3 минуты слушаешь аудиопересказ конкурентов, пока пьёшь кофе. Потом <a href="https://claude.ai" target="_blank" style="color:var(--accent);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Claude</a> — за 20 минут пишешь маркетинговый контент, на который раньше уходил день. <a href="https://www.perplexity.ai/comet" target="_blank" style="color:var(--green);text-decoration:underline;text-decoration-color:rgba(255,255,255,0.2);text-underline-offset:3px;font-weight:inherit;">Comet</a> в фоне мониторит упоминания и собирает данные за тебя. Это не фантастика. Это утро AI-маркетолога.</p>
+    </div>
+  </div>
+
+  <div class="insight-grid" style="margin-top:24px;">
+    <div class="insight-card">
+      <div class="insight-num">01</div>
+      <div class="insight-title">Ты только что сделал</div>
+      <div class="insight-text">Не посмотрел обзор на YouTube. Не почитал статью. А реально сел, установил и разобрался в системе AI-маркетолога целиком.</div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-num">02</div>
+      <div class="insight-title">Это другой уровень</div>
+      <div class="insight-text">Тот, кто понимает стек — уже не просто маркетолог. Это маркетолог, который управляет AI-командой.</div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-num">03</div>
+      <div class="insight-title">Конкуренты не делают</div>
+      <div class="insight-text">Один запрос в 5 нейронок параллельно для маркетинговой задачи. Просто не знают, что так можно.</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+const sectionOrder = ['home','prereq','start','stack','tools','install','subscriptions','practice','homework','memo','next'];
+const sectionLabels = {
+  home: 'Главная',
+  prereq: 'Перед стартом',
+  start: 'Собираем инструментарий',
+  stack: 'Все инструменты',
+  tools: 'Обзор нейронок',
+  install: 'Установка и настройка',
+  subscriptions: 'Подписки дешевле',
+  practice: 'Практика сейчас',
+  homework: 'Задание для внедрения',
+  memo: 'Памятка',
+  next: 'Что дальше'
+};
+
+function injectNavButtons() {
+  sectionOrder.forEach((id, idx) => {
+    const section = document.getElementById('s-' + id);
+    if (!section) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'section-nav-btns';
+    if (idx > 0) {
+      const prevId = sectionOrder[idx - 1];
+      const btn = document.createElement('button');
+      btn.className = 'nav-btn prev';
+      btn.innerHTML = '← ' + sectionLabels[prevId];
+      btn.onclick = () => {
+        const navEl = [...document.querySelectorAll('.nav-item')][idx];
+        showSectionById(prevId);
+      };
+      wrap.appendChild(btn);
+    }
+    if (idx < sectionOrder.length - 1) {
+      const nextId = sectionOrder[idx + 1];
+      const btn = document.createElement('button');
+      btn.className = 'nav-btn next';
+      btn.innerHTML = sectionLabels[nextId] + ' →';
+      btn.onclick = () => showSectionById(nextId);
+      wrap.appendChild(btn);
+    }
+    section.appendChild(wrap);
+  });
+}
+
+function showSectionById(id) {
+  const navEl = document.querySelector(`.nav-item[onclick*="'${id}'"]`);
+  showSection(id, navEl);
+}
+
+function showSection(id, navEl) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('s-' + id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  if (navEl) navEl.classList.add('active');
+  window.scrollTo(0, 0);
+  updateProgress();
+  if (window.innerWidth <= 768) closeSidebar();
+}
+
+function toggleColl(header) {
+  const body = header.parentElement.querySelector('.coll-body');
+  const arrow = header.querySelector('.coll-arrow');
+  const open = body.classList.contains('open');
+  body.classList.toggle('open', !open);
+  if (arrow) arrow.classList.toggle('open', !open);
+}
+
+function updateProgress() {
+  const items = [...document.querySelectorAll('.nav-item')];
+  const active = items.findIndex(i => i.classList.contains('active'));
+  const pct = items.length > 1 ? Math.round((active / (items.length - 1)) * 100) : 0;
+  document.getElementById('progressBar').style.width = pct + '%';
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+
+updateProgress();
+injectNavButtons();
+
+// Кликабельные чекбоксы
+document.addEventListener('click', function(e) {
+  const item = e.target.closest('.check-item');
+  if (item) {
+    // не переключаем если кликнули по ссылке внутри
+    if (e.target.closest('a')) return;
+    item.classList.toggle('done');
+  }
+});
+</script>
+</body>
+</html>

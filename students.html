@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-Маркетолог 2.0 — Состав потока</title>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --card: #13131a;
+    --card2: #1a1a25;
+    --accent: #7c5cfc;
+    --accent2: #00d4ff;
+    --gold: #f5c842;
+    --green: #22c55e;
+    --text: #e8e8f0;
+    --muted: #888;
+    --border: rgba(124,92,252,0.2);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    min-height: 100vh;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(124,92,252,0.35) 0%, transparent 70%),
+                linear-gradient(180deg, #0d0d18 0%, var(--bg) 100%);
+    padding: 60px 24px 48px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-tag {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 800;
+    background: linear-gradient(135deg, #fff 30%, var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  .hero p {
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* ─── STATS ─── */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 24px;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 20px;
+    text-align: center;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .stat-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .stat-num {
+    font-size: 42px;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+
+  /* ─── STARS SECTION ─── */
+  .stars-section {
+    max-width: 1100px;
+    margin: 0 auto 40px;
+    padding: 0 24px;
+  }
+  .section-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold) 0%, transparent 100%);
+    opacity: 0.3;
+  }
+  .stars-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .star-card {
+    background: linear-gradient(135deg, #1a1520 0%, #131320 100%);
+    border: 1px solid rgba(245,200,66,0.3);
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .star-card:hover { transform: translateY(-3px); border-color: var(--gold); }
+  .star-avatar {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 800;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff;
+    position: relative;
+  }
+  .star-badge {
+    position: absolute; bottom: -2px; right: -2px;
+    width: 18px; height: 18px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px;
+  }
+  .star-info { flex: 1; min-width: 0; }
+  .star-name { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+  .star-handle { font-size: 12px; color: var(--accent2); margin-bottom: 6px; }
+  .star-niche { font-size: 12px; color: var(--muted); margin-bottom: 8px; line-height: 1.4; }
+  .star-metrics { display: flex; flex-wrap: wrap; gap: 6px; }
+  .metric-chip {
+    font-size: 11px; font-weight: 600;
+    background: rgba(245,200,66,0.12);
+    color: var(--gold);
+    padding: 3px 8px; border-radius: 6px;
+  }
+
+  /* ─── FILTERS ─── */
+  .filters {
+    max-width: 1100px;
+    margin: 0 auto 24px;
+    padding: 0 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .filter-label { font-size: 12px; color: var(--muted); margin-right: 4px; }
+  .filter-btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  /* ─── GRID ─── */
+  .grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px 60px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+  }
+
+  /* ─── PARTICIPANT CARD ─── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(124,92,252,0.5);
+    box-shadow: 0 8px 32px rgba(124,92,252,0.12);
+  }
+  .card-header { display: flex; gap: 14px; align-items: flex-start; }
+  .avatar {
+    width: 48px; height: 48px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 800; color: #fff;
+    flex-shrink: 0;
+  }
+  .card-meta { flex: 1; min-width: 0; }
+  .card-name { font-size: 15px; font-weight: 700; margin-bottom: 3px; line-height: 1.2; }
+  .card-handle {
+    font-size: 12px; color: var(--accent2);
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .card-handle:hover { text-decoration: underline; }
+
+  .role-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 10px; font-weight: 700;
+    padding: 4px 10px; border-radius: 20px;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    flex-shrink: 0;
+  }
+  .role-marketer { background: rgba(0,212,255,0.12); color: var(--accent2); border: 1px solid rgba(0,212,255,0.25); }
+  .role-expert   { background: rgba(34,197,94,0.12);  color: var(--green);   border: 1px solid rgba(34,197,94,0.25);  }
+  .role-innovator{ background: rgba(124,92,252,0.12); color: var(--accent);  border: 1px solid rgba(124,92,252,0.25); }
+  .role-newbie   { background: rgba(255,160,50,0.12); color: #ffa032;        border: 1px solid rgba(255,160,50,0.25); }
+
+  .card-divider { height: 1px; background: var(--border); }
+
+  .card-row { display: flex; flex-direction: column; gap: 3px; }
+  .card-row-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+  .card-row-value { font-size: 13px; color: var(--text); line-height: 1.4; }
+
+  .income-badge {
+    display: inline-block;
+    background: rgba(34,197,94,0.12);
+    color: var(--green);
+    border: 1px solid rgba(34,197,94,0.25);
+    font-size: 12px; font-weight: 700;
+    padding: 4px 10px; border-radius: 8px;
+  }
+
+  .ai-bar-wrap { display: flex; align-items: center; gap: 8px; }
+  .ai-bar-track {
+    flex: 1; height: 6px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 3px; overflow: hidden;
+  }
+  .ai-bar-fill {
+    height: 100%; border-radius: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+  .ai-bar-num { font-size: 12px; font-weight: 700; color: var(--accent2); min-width: 24px; text-align: right; }
+
+  .goal-text {
+    font-size: 13px; color: var(--text);
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* ─── hidden ─── */
+  .card.hidden { display: none; }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    text-align: center;
+    padding: 32px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  /* Animated counter */
+  @keyframes countUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .stat-num { animation: countUp 0.5s ease both; }
+
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">🔥 Поток 2026 · Точка А</div>
+  <h1>AI-Маркетолог 2.0<br>Состав потока</h1>
+  <p>Реальные люди, реальные цели.<br>Посмотри, кто учится рядом с тобой.</p>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-card">
+    <div class="stat-num">27</div>
+    <div class="stat-label">Участников</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num" style="background: linear-gradient(135deg,#00d4ff,#0088cc); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">8</div>
+    <div class="stat-label">Маркетологи & Продюсеры</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num" style="background: linear-gradient(135deg,#22c55e,#16a34a); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">13</div>
+    <div class="stat-label">Эксперты & Предприниматели</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num" style="background: linear-gradient(135deg,#7c5cfc,#a855f7); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">3</div>
+    <div class="stat-label">Новаторы (AI-сервисы)</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num" style="background: linear-gradient(135deg,#ffa032,#ef4444); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">3</div>
+    <div class="stat-label">Новички</div>
+  </div>
+</div>
+
+<!-- STARS -->
+<div class="stars-section">
+  <div class="section-title">⭐ Медийные участники</div>
+  <div class="stars-grid">
+
+    <div class="star-card">
+      <div class="star-avatar" style="background: linear-gradient(135deg,#f5c842,#ef4444);">
+        ВД
+        <div class="star-badge">⭐</div>
+      </div>
+      <div class="star-info">
+        <div class="star-name">Влад Давыдов</div>
+        <div class="star-handle">@vladdavydov5</div>
+        <div class="star-niche">Обучение съёмке видео на телефон «Краще Перезняти»</div>
+        <div class="star-metrics">
+          <span class="metric-chip">📱 Instagram 179к</span>
+          <span class="metric-chip">🤖 Бот 160к</span>
+          <span class="metric-chip">📧 Email 70к</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="star-card">
+      <div class="star-avatar" style="background: linear-gradient(135deg,#7c5cfc,#00d4ff);">
+        АП
+        <div class="star-badge">⭐</div>
+      </div>
+      <div class="star-info">
+        <div class="star-name">Антон Подгайский</div>
+        <div class="star-handle">@tonynft333</div>
+        <div class="star-niche">Digital-агентство, 50+ активных клиентов</div>
+        <div class="star-metrics">
+          <span class="metric-chip">🏢 50 клиентов</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="star-card">
+      <div class="star-avatar" style="background: linear-gradient(135deg,#22c55e,#16a34a);">
+        РС
+        <div class="star-badge">⭐</div>
+      </div>
+      <div class="star-info">
+        <div class="star-name">Роман Суббота</div>
+        <div class="star-handle">@romasio</div>
+        <div class="star-niche">Недвижимость & инвестиции, хочет AI-продукт</div>
+        <div class="star-metrics">
+          <span class="metric-chip">📱 TG, Insta, TikTok</span>
+          <span class="metric-chip">🚀 AI-новатор</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="star-card">
+      <div class="star-avatar" style="background: linear-gradient(135deg,#00d4ff,#0088cc);">
+        ВИ
+        <div class="star-badge">⭐</div>
+      </div>
+      <div class="star-info">
+        <div class="star-name">Виорика Игнат</div>
+        <div class="star-handle">@viorikaignat</div>
+        <div class="star-niche">Онлайн-программа по инвестициям</div>
+        <div class="star-metrics">
+        </div>
+      </div>
+    </div>
+
+    <div class="star-card">
+      <div class="star-avatar" style="background: linear-gradient(135deg,#f59e0b,#ef4444);">
+        БК
+        <div class="star-badge">⭐</div>
+      </div>
+      <div class="star-info">
+        <div class="star-name">Богдан Калиниченко</div>
+        <div class="star-handle">@bogdan__kalinichenko</div>
+        <div class="star-niche">IT Business Analyst, запуск блога об AI</div>
+        <div class="star-metrics">
+          <span class="metric-chip">🤖 AI-уровень 5/10</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="star-card">
+      <div class="star-avatar" style="background: linear-gradient(135deg,#a855f7,#7c5cfc);">
+        РБ
+        <div class="star-badge">⭐</div>
+      </div>
+      <div class="star-info">
+        <div class="star-name">Руслана Балагурак</div>
+        <div class="star-handle">@RuslanaB23</div>
+        <div class="star-niche">Визовое агентство, автоматизация бизнес-процессов</div>
+        <div class="star-metrics">
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FILTERS -->
+<div class="filters">
+  <span class="filter-label">Фильтр:</span>
+  <button class="filter-btn active" data-role="all">Все (27)</button>
+  <button class="filter-btn" data-role="marketer">Маркетолог / Продюсер (8)</button>
+  <button class="filter-btn" data-role="expert">Эксперт / Предприниматель (13)</button>
+  <button class="filter-btn" data-role="innovator">Новатор (3)</button>
+  <button class="filter-btn" data-role="newbie">Новичок (3)</button>
+</div>
+
+<!-- PARTICIPANT CARDS GRID -->
+<div class="grid" id="grid">
+
+  <!-- 1 Андрей Суровый -->
+  <div class="card" data-role="marketer">
+    <div class="card-header">
+      <div class="avatar" style="background: linear-gradient(135deg,#7c5cfc,#a855f7);">АС</div>
+      <div class="card-meta">
+        <div class="card-name">Андрей Суровый</div>
+        <a class="card-handle" href="https://t.me/suroviyandrey" target="_blank">✈️ @suroviyandrey</a>
+      </div>
+      <span class="role-badge role-marketer">📊 Маркетолог</span>
+    </div>
+    <div class="card-divider"></div>
+    <div class="card-row">
+      <div class="card-row-label">Ниша</div>
+      <div class="card-row-value">В поиске · маркетинг/продюсинг</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Цель на курс</div>
+      <div class="goal-text">Заработать $5 000. Найти новые инструменты привлечения трафика</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Уровень AI</div>
+      <div class="ai-bar-wrap">
+        <div class="ai-bar-track"><div class="ai-bar-fill" style="width:70%"></div></div>
+        <div class="ai-bar-num">7/10</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2 Антонина Мерц -->
+  <div class="card" data-role="expert">
+    <div class="card-header">
+      <div class="avatar" style="background: linear-gradient(135deg,#22c55e,#16a34a);">АМ</div>
+      <div class="card-meta">
+        <div class="card-name">Антонина Мерц</div>
+        <a class="card-handle" href="https://t.me/antonina_merts" target="_blank">✈️ @antonina_merts</a>
+      </div>
+      <span class="role-badge role-expert">💼 Эксперт</span>
+    </div>
+    <div class="card-divider"></div>
+    <div class="card-row">
+      <div class="card-row-label">Ниша</div>
+      <div class="card-row-value">Коучинг / психология / личностный рост для женщин</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Цель на курс</div>
+      <div class="goal-text">Запустить трипваеры ($100–250) и основной продукт</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Уровень AI</div>
+      <div class="ai-bar-wrap">
+        <div class="ai-bar-track"><div class="ai-bar-fill" style="width:30%"></div></div>
+        <div class="ai-bar-num">3/10</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 Виорика Игнат -->
+  <div class="card" data-role="marketer">
+    <div class="card-header">
+      <div class="avatar" style="background: linear-gradient(135deg,#00d4ff,#0088cc);">ВИ</div>
+      <div class="card-meta">
+        <div class="card-name">Виорика Игнат</div>
+        <a class="card-handle" href="https://t.me/viorikaignat" target="_blank">✈️ @viorikaignat</a>
+      </div>
+      <span class="role-badge role-marketer">📊 Маркетолог</span>
+    </div>
+    <div class="card-divider"></div>
+    <div class="card-row">
+      <div class="card-row-label">Ниша</div>
+      <div class="card-row-value">Онлайн-программа по инвестициям</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Цель на курс</div>
+      <div class="goal-text">Заработать $15 000/мес</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Уровень AI</div>
+      <div class="ai-bar-wrap">
+        <div class="ai-bar-track"><div class="ai-bar-fill" style="width:70%"></div></div>
+        <div class="ai-bar-num">7/10</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 Мария Пратасевич -->
+  <div class="card" data-role="innovator">
+    <div class="card-header">
+      <div class="avatar" style="background: linear-gradient(135deg,#7c5cfc,#00d4ff);">МП</div>
+      <div class="card-meta">
+        <div class="card-name">Мария Пратасевич</div>
+        <a class="card-handle" href="https://t.me/pratasevichm" target="_blank">✈️ @pratasevichm</a>
+      </div>
+      <span class="role-badge role-innovator">🚀 Новатор</span>
+    </div>
+    <div class="card-divider"></div>
+    <div class="card-row">
+      <div class="card-row-label">Ниша</div>
+      <div class="card-row-value">AI-сервисы и приложения · в поиске</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Цель на курс</div>
+      <div class="goal-text">Запустить продукт</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Уровень AI</div>
+      <div class="ai-bar-wrap">
+        <div class="ai-bar-track"><div class="ai-bar-fill" style="width:20%"></div></div>
+        <div class="ai-bar-num">2/10</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5 Таня Бабай -->
+  <div class="card" data-role="expert">
+    <div class="card-header">
+      <div class="avatar" style="background: linear-gradient(135deg,#f59e0b,#ef4444);">ТБ</div>
+      <div class="card-meta">
+        <div class="card-name">Таня Бабай</div>
+        <a class="card-handle" href="https://t.me/bab_tania" target="_blank">✈️ @bab_tania</a>
+      </div>
+      <span class="role-badge role-expert">💼 Эксперт</span>
+    </div>
+    <div class="card-divider"></div>
+    <div class="card-row">
+      <div class="card-row-label">Ниша</div>
+      <div class="card-row-value">Продакт-менеджер · онлайн-образование</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Цель на курс</div>
+      <div class="goal-text">Освоить инструменты для быстрого запуска продуктов</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Уровень AI</div>
+      <div class="ai-bar-wrap">
+        <div class="ai-bar-track"><div class="ai-bar-fill" style="width:20%"></div></div>
+        <div class="ai-bar-num">2/10</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6 Роман Суббота -->
+  <div class="card" data-role="innovator">
+    <div class="card-header">
+      <div class="avatar" style="background: linear-gradient(135deg,#22c55e,#00d4ff);">РС</div>
+      <div class="card-meta">
+        <div class="card-name">Роман Суббота</div>
+        <a class="card-handle" href="https://t.me/romasio" target="_blank">✈️ @romasio</a>
+      </div>
+      <span class="role-badge role-innovator">🚀 Новатор</span>
+    </div>
+    <div class="card-divider"></div>
+    <div class="card-row">
+      <div class="card-row-label">Ниша</div>
+      <div class="card-row-value">Недвижимость & инвестиции · AI-автоматизация</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Цель на курс</div>
+      <div class="goal-text">Сделать AI-продукт для автоматизации в сфере недвижимости</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Уровень AI</div>
+      <div class="ai-bar-wrap">
+        <div class="ai-bar-track"><div class="ai-bar-fill" style="width:40%"></div></div>
+        <div class="ai-bar-num">4/10</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7 Василий Кузьмич -->
+  <div class="card" data-role="newbie">
+    <div class="card-header">
+      <div class="avatar" style="background: linear-gradient(135deg,#ffa032,#ef4444);">ВК</div>
+      <div class="card-meta">
+        <div class="card-name">Василий Кузьмич</div>
+        <a class="card-handle" href="https://t.me/Valeruart" target="_blank">✈️ @Valeruart</a>
+      </div>
+      <span class="role-badge role-newbie">🌱 Новичок</span>
+    </div>
+    <div class="card-divider"></div>
+    <div class="card-row">
+      <div class="card-row-label">Ниша</div>
+      <div class="card-row-value">Саунд-дизайн / традиционное искусство</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Цель на курс</div>
+      <div class="goal-text">Зарабатывать $5 000, потом $10 000+ в месяц</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Уровень AI</div>
+      <div class="ai-bar-wrap">
+        <div class="ai-bar-track"><div class="ai-bar-fill" style="width:60%"></div></div>
+        <div class="ai-bar-num">6/10</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8 Fitness Roman -->
+  <div class="card" data-role="expert">
+    <div class="card-header">
+      <div class="avatar" style="background: linear-gradient(135deg,#22c55e,#16a34a);">FR</div>
+      <div class="card-meta">
+        <div class="card-name">Fitness Roman</div>
+        <a class="card-handle" href="https://t.me/fitnessroman" target="_blank">✈️ @fitnessroman</a>
+      </div>
+      <span class="role-badge role-expert">💼 Эксперт</span>
+    </div>
+    <div class="card-divider"></div>
+    <div class="card-row">
+      <div class="card-row-label">Ниша</div>
+      <div class="card-row-value">Wellness продукт · таргетинг с окупаемостью 1:4,5</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Цель на курс</div>
+      <div class="goal-text">Полностью автоматизировать воронку: от лида до квалификации и прогрева</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Уровень AI</div>
+      <div class="ai-bar-wrap">
+        <div class="ai-bar-track"><div class="ai-bar-fill" style="width:10%"></div></div>
+        <div class="ai-bar-num">1/10</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9 Богдан Калиниченко -->
+  <div class="card" data-role="expert">
+    <div class="card-header">
+      <div class="avatar" style="background: linear-gradient(135deg,#f59e0b,#f5c842);">БК</div>
+      <div class="card-meta">
+        <div class="card-name">Богдан Калиниченко</div>
+        <a class="card-handle" href="https://t.me/bogdan__kalinichenko" target="_blank">✈️ @bogdan__kalinichenko</a>
+      </div>
+      <span class="role-badge role-expert">💼 Эксперт</span>
+    </div>
+    <div class="card-divider"></div>
+    <div class="card-row">
+      <div class="card-row-label">Ниша</div>
+      <div class="card-row-value">IT Business Analyst + блог об AI</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Цель на курс</div>
+      <div class="goal-text">Разобраться в AI-агентах и внедрить в основной бизнес</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Уровень AI</div>
+      <div class="ai-bar-wrap">
+        <div class="ai-bar-track"><div class="ai-bar-fill" style="width:50%"></div></div>
+        <div class="ai-bar-num">5/10</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10 Денис Горбачёв -->
+  <div class="card" data-role="marketer">
+    <div class="card-header">
+      <div class="avatar" style="background: linear-gradient(135deg,#00d4ff,#7c5cfc);">ДГ</div>
+      <div class="card-meta">
+        <div class="card-name">Денис Горбачёв</div>
+        <a class="card-handle" href="https://t.me/Denys_Gorbachov" target="_blank">✈️ @Denys_Gorbachov</a>
+      </div>
+      <span class="role-badge role-marketer">📊 Маркетолог</span>
+    </div>
+    <div class="card-divider"></div>
+    <div class="card-row">
+      <div class="card-row-label">Ниша</div>
+      <div class="card-row-value">Media buyer · digital agency + свои таргет-проекты</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Цель на курс</div>
+      <div class="goal-text">Начать зарабатывать от $5 000 и держать планку стабильно</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Уровень AI</div>
+      <div class="ai-bar-wrap">
+        <div class="ai-bar-track"><div class="ai-bar-fill" style="width:30%"></div></div>
+        <div class="ai-bar-num">3/10</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11 Руслана Балагурак -->
+  <div class="card" data-role="expert">
+    <div class="card-header">
+      <div class="avatar" style="background: linear-gradient(135deg,#a855f7,#7c5cfc);">РБ</div>
+      <div class="card-meta">
+        <div class="card-name">Руслана Балагурак</div>
+        <a class="card-handle" href="https://t.me/RuslanaB23" target="_blank">✈️ @RuslanaB23</a>
+      </div>
+      <span class="role-badge role-expert">💼 Эксперт</span>
+    </div>
+    <div class="card-divider"></div>
+    <div class="card-row">
+      <div class="card-row-label">Ниша</div>
+      <div class="card-row-value">Визовое агентство (Украина)</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Цель на курс</div>
+      <div class="goal-text">Чат-бот, AI-агент, своя CRM и база знаний</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Уровень AI</div>
+      <div class="ai-bar-wrap">
+        <div class="ai-bar-track"><div class="ai-bar-fill" style="width:30%"></div></div>
+        <div class="ai-bar-num">3/10</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12 Антон Подгайский -->
+  <div class="card" data-role="expert">
+    <div class="card-header">
+      <div class="avatar" style="background: linear-gradient(135deg,#7c5cfc,#00d4ff);">АП</div>
+      <div class="card-meta">
+        <div class="card-name">Антон Подгайский</div>
+        <a class="card-handle" href="https://t.me/tonynft333" target="_blank">✈️ @tonynft333</a>
+      </div>
+      <span class="role-badge role-expert">💼 Эксперт</span>
+    </div>
+    <div class="card-divider"></div>
+    <div class="card-row">
+      <div class="card-row-label">Ниша</div>
+      <div class="card-row-value">Digital-агентство · 50+ клиентов</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Цель на курс</div>
+      <div class="goal-text">Внедрить нейронки в бизнес-процессы, сократить расходы на ЗП</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Уровень AI</div>
+      <div class="ai-bar-wrap">
+        <div class="ai-bar-track"><div class="ai-bar-fill" style="width:20%"></div></div>
+        <div class="ai-bar-num">2/10</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 13 Ильин Данил -->
+  <div class="card" data-role="newbie">
+    <div class="card-header">
+      <div class="avatar" style="background: linear-gradient(135deg,#ffa032,#f59e0b);">ИД</div>
+      <div class="card-meta">
+        <div class="card-name">Ильин Данил</div>
+        <a class="card-handle" href="https://t.me/ilyin_danil" target="_blank">✈️ @ilyin_danil</a>
+      </div>
+      <span class="role-badge role-newbie">🌱 Новичок</span>
+    </div>
+    <div class="card-divider"></div>
+    <div class="card-row">
+      <div class="card-row-label">Ниша</div>
+      <div class="card-row-value">В поиске</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Цель на курс</div>
+      <div class="goal-text">Заработать хотя бы $1 000</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Уровень AI</div>
+      <div class="ai-bar-wrap">
+        <div class="ai-bar-track"><div class="ai-bar-fill" style="width:10%"></div></div>
+        <div class="ai-bar-num">1/10</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 14 Юля Стибор -->
+  <div class="card" data-role="expert">
+    <div class="card-header">
+      <div class="avatar" style="background: linear-gradient(135deg,#22c55e,#7c5cfc);">ЮС</div>
+      <div class="card-meta">
+        <div class="card-name">Юля Стибор</div>
+        <a class="card-handle" href="https://t.me/julia_stibor" target="_blank">✈️ @julia_stibor</a>
+      </div>
+      <span class="role-badge role-expert">💼 Эксперт</span>
+    </div>
+    <div class="card-divider"></div>
+    <div class="card-row">
+      <div class="card-row-label">Ниша</div>
+      <div class="card-row-value">Несколько экспертностей · английский рынок</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Цель на курс</div>
+      <div class="goal-text">Создать реальный продукт или приложение, выйти на англ. рынок</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Уровень AI</div>
+      <div class="ai-bar-wrap">
+        <div class="ai-bar-track"><div class="ai-bar-fill" style="width:60%"></div></div>
+        <div class="ai-bar-num">6/10</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 15 Валерий Шкуропат -->
+  <div class="card" data-role="marketer">
+    <div class="card-header">
+      <div class="avatar" style="background: linear-gradient(135deg,#00d4ff,#22c55e);">ВШ</div>
+      <div class="card-meta">
+        <div class="card-name">Валерий Шкуропат</div>
+        <a class="card-handle" href="https://t.me/valeriishkuropat" target="_blank">✈️ @valeriishkuropat</a>
+      </div>
+      <span class="role-badge role-marketer">📊 Маркетолог</span>
+    </div>
+    <div class="card-divider"></div>
+    <div class="card-row">
+      <div class="card-row-label">Ниша</div>
+      <div class="card-row-value">Госслужба (Германия) + маркетинг-консалтинг, создание сайтов</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Цель на курс</div>
+      <div class="goal-text">Протестировать 3 гипотезы: консалтинг, сайты, оценка технологий</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Уровень AI</div>
+      <div class="ai-bar-wrap">
+        <div class="ai-bar-track"><div class="ai-bar-fill" style="width:60%"></div></div>
+        <div class="ai-bar-num">6/10</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 16 Анна Анисимова -->
+  <div class="card" data-role="expert">
+    <div class="card-header">
+      <div class="avatar" style="background: linear-gradient(135deg,#f59e0b,#22c55e);">АА</div>
+      <div class="card-meta">
+        <div class="card-name">Анна Анисимова</div>
+        <a class="card-handle" href="https://t.me/any_Gl" target="_blank">✈️ @any_Gl</a>
+      </div>
+      <span class="role-badge role-expert">💼 Эксперт</span>
+    </div>
+    <div class="card-divider"></div>
+    <div class="card-row">
+      <div class="card-row-label">Ниша</div>
+      <div class="card-row-value">Массаж (офлайн) → онлайн-продукт</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Цель на курс</div>
+      <div class="goal-text">Запустить онлайн-продукт и заработать $500 чистыми в сети</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Уровень AI</div>
+      <div class="ai-bar-wrap">
+        <div class="ai-bar-track"><div class="ai-bar-fill" style="width:30%"></div></div>
+        <div class="ai-bar-num">3/10</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 17 Нина Урусова -->
+  <div class="card" data-role="marketer">
+    <div class="card-header">
+      <div class="avatar" style="background: linear-gradient(135deg,#00d4ff,#a855f7);">НУ</div>
+      <div class="card-meta">
+        <div class="card-name">Нина Урусова</div>
+        <a class="card-handle" href="https://t.me/nina_urus0va" target="_blank">✈️ @nina_urus0va</a>
+      </div>
+      <span class="role-badge role-marketer">📊 Маркетолог</span>
+    </div>
+    <div class="card-divider"></div>
+    <div class="card-row">
+      <div class="card-row-label">Ниша</div>
+      <div class="card-row-value">Маркетолог в школе циркового искусства</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Цель на курс</div>
+      <div class="goal-text">Автоматизировать все процессы, сократить таргетолога, ускорить контент</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Уровень AI</div>
+      <div class="ai-bar-wrap">
+        <div class="ai-bar-track"><div class="ai-bar-fill" style="width:40%"></div></div>
+        <div class="ai-bar-num">4/10</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 18 Алина Егорова -->
+  <div class="card" data-role="expert">
+    <div class="card-header">
+      <div class="avatar" style="background: linear-gradient(135deg,#a855f7,#f59e0b);">АЕ</div>
+      <div class="card-meta">
+        <div class="card-name">Алина Егорова</div>
+        <a class="card-handle" href="https://t.me/myza_alina" target="_blank">✈️ @myza_alina</a>
+      </div>
+      <span class="role-badge role-expert">💼 Эксперт</span>
+    </div>
+    <div class="card-divider"></div>
+    <div class="card-row">
+      <div class="card-row-label">Ниша</div>
+      <div class="card-row-value">Digital care для женщин · CycleCare (трекер)</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Цель на курс</div>
+      <div class="goal-text">Завершить продукт, запустить, помочь миллиону женщин, $10 000/мес</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Уровень AI</div>
+      <div class="ai-bar-wrap">
+        <div class="ai-bar-track"><div class="ai-bar-fill" style="width:40%"></div></div>
+        <div class="ai-bar-num">4/10</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 19 Artur Nadirian -->
+  <div class="card" data-role="innovator">
+    <div class="card-header">
+      <div class="avatar" style="background: linear-gradient(135deg,#7c5cfc,#22c55e);">AN</div>
+      <div class="card-meta">
+        <div class="card-name">Artur Nadirian</div>
+        <a class="card-handle" href="https://t.me/mgoodnight" target="_blank">✈️ @mgoodnight</a>
+      </div>
+      <span class="role-badge role-innovator">🚀 Новатор</span>
+    </div>
+    <div class="card-divider"></div>
+    <div class="card-row">
+      <div class="card-row-label">Ниша</div>
+      <div class="card-row-value">Работа в найме → собственный AI-проект</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Цель на курс</div>
+      <div class="goal-text">Запустить свой проект и заработать $5 000 чистыми</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Уровень AI</div>
+      <div class="ai-bar-wrap">
+        <div class="ai-bar-track"><div class="ai-bar-fill" style="width:50%"></div></div>
+        <div class="ai-bar-num">5/10</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 20 Анна Коцур -->
+  <div class="card" data-role="marketer">
+    <div class="card-header">
+      <div class="avatar" style="background: linear-gradient(135deg,#00d4ff,#f59e0b);">АК</div>
+      <div class="card-meta">
+        <div class="card-name">Анна Коцур</div>
+        <a class="card-handle" href="https://t.me/Аnettiya" target="_blank">✈️ @Аnettiya</a>
+      </div>
+      <span class="role-badge role-marketer">📊 Маркетолог</span>
+    </div>
+    <div class="card-divider"></div>
+    <div class="card-row">
+      <div class="card-row-label">Ниша</div>
+      <div class="card-row-value">Маркетолог (офис, Германия) → личный бренд</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Цель на курс</div>
+      <div class="goal-text">Запустить себя как бренд, упаковать продукт, уйти с найма</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Уровень AI</div>
+      <div class="ai-bar-wrap">
+        <div class="ai-bar-track"><div class="ai-bar-fill" style="width:20%"></div></div>
+        <div class="ai-bar-num">2/10</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 21 Оксана Каменева -->
+  <div class="card" data-role="expert">
+    <div class="card-header">
+      <div class="avatar" style="background: linear-gradient(135deg,#22c55e,#f59e0b);">ОК</div>
+      <div class="card-meta">
+        <div class="card-name">Оксана Каменева</div>
+        <a class="card-handle" href="https://t.me/oxy0911" target="_blank">✈️ @oxy0911</a>
+      </div>
+      <span class="role-badge role-expert">💼 Эксперт</span>
+    </div>
+    <div class="card-divider"></div>
+    <div class="card-row">
+      <div class="card-row-label">Ниша</div>
+      <div class="card-row-value">Директор по развитию сети зубных аптек Revyline</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Цель на курс</div>
+      <div class="goal-text">AI личный ассистент для управления и масштабирования</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Уровень AI</div>
+      <div class="ai-bar-wrap">
+        <div class="ai-bar-track"><div class="ai-bar-fill" style="width:10%"></div></div>
+        <div class="ai-bar-num">1/10</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 22 Naumenko Aleksandr -->
+  <div class="card" data-role="expert">
+    <div class="card-header">
+      <div class="avatar" style="background: linear-gradient(135deg,#f59e0b,#7c5cfc);">НА</div>
+      <div class="card-meta">
+        <div class="card-name">Naumenko Aleksandr</div>
+        <a class="card-handle" href="https://t.me/naumenko_alexandr" target="_blank">✈️ @naumenko_alexandr</a>
+      </div>
+      <span class="role-badge role-expert">💼 Эксперт</span>
+    </div>
+    <div class="card-divider"></div>
+    <div class="card-row">
+      <div class="card-row-label">Ниша</div>
+      <div class="card-row-value">Стройматериалы · личная база клиентов + Insta 3000</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Цель на курс</div>
+      <div class="goal-text">Автоматизировать всё, что возможно в своём направлении</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Уровень AI</div>
+      <div class="ai-bar-wrap">
+        <div class="ai-bar-track"><div class="ai-bar-fill" style="width:10%"></div></div>
+        <div class="ai-bar-num">1/10</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 23 Даниил Герасименко -->
+  <div class="card" data-role="newbie">
+    <div class="card-header">
+      <div class="avatar" style="background: linear-gradient(135deg,#ffa032,#7c5cfc);">ДГ</div>
+      <div class="card-meta">
+        <div class="card-name">Даниил Герасименко</div>
+        <a class="card-handle" href="https://t.me/Dan_geraa" target="_blank">✈️ @Dan_geraa</a>
+      </div>
+      <span class="role-badge role-newbie">🌱 Новичок</span>
+    </div>
+    <div class="card-divider"></div>
+    <div class="card-row">
+      <div class="card-row-label">Ниша</div>
+      <div class="card-row-value">В поиске · физический бизнес</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Цель на курс</div>
+      <div class="goal-text">Заработать на развитии готового физического бизнеса</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Уровень AI</div>
+      <div class="ai-bar-wrap">
+        <div class="ai-bar-track"><div class="ai-bar-fill" style="width:20%"></div></div>
+        <div class="ai-bar-num">2/10</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 24 Артур Колісніченко -->
+  <div class="card" data-role="marketer">
+    <div class="card-header">
+      <div class="avatar" style="background: linear-gradient(135deg,#00d4ff,#22c55e);">АК</div>
+      <div class="card-meta">
+        <div class="card-name">Артур Колісніченко</div>
+        <a class="card-handle" href="https://t.me/artur_kolisnichenko1" target="_blank">✈️ @artur_kolisnichenko1</a>
+      </div>
+      <span class="role-badge role-marketer">📊 Маркетолог</span>
+    </div>
+    <div class="card-divider"></div>
+    <div class="card-row">
+      <div class="card-row-label">Ниша</div>
+      <div class="card-row-value">Клининговый бизнес в Австрии (Вена) + маркетинг</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Цель на курс</div>
+      <div class="goal-text">Автоматизировать маркетинг и рутину, внедрить AI в клиентский бизнес</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Уровень AI</div>
+      <div class="ai-bar-wrap">
+        <div class="ai-bar-track"><div class="ai-bar-fill" style="width:20%"></div></div>
+        <div class="ai-bar-num">2/10</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 25 Влад Давыдов -->
+  <div class="card" data-role="marketer" style="border-color: rgba(245,200,66,0.4);">
+    <div class="card-header">
+      <div class="avatar" style="background: linear-gradient(135deg,#f5c842,#ef4444);">ВД</div>
+      <div class="card-meta">
+        <div class="card-name">Влад Давыдов ⭐</div>
+        <a class="card-handle" href="https://t.me/vladdavydov5" target="_blank">✈️ @vladdavydov5</a>
+      </div>
+      <span class="role-badge role-marketer">📊 Маркетолог</span>
+    </div>
+    <div class="card-divider"></div>
+    <div class="card-row">
+      <div class="card-row-label">Ниша</div>
+      <div class="card-row-value">«Краще Перезняти» · обучение съёмке видео на телефон</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Активы</div>
+      <div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:4px;">
+        <span style="background:rgba(245,200,66,0.12); color:#f5c842; border:1px solid rgba(245,200,66,0.3); font-size:11px; font-weight:700; padding:3px 8px; border-radius:6px;">📱 Insta 179к</span>
+        <span style="background:rgba(245,200,66,0.12); color:#f5c842; border:1px solid rgba(245,200,66,0.3); font-size:11px; font-weight:700; padding:3px 8px; border-radius:6px;">🤖 Бот 160к</span>
+        <span style="background:rgba(245,200,66,0.12); color:#f5c842; border:1px solid rgba(245,200,66,0.3); font-size:11px; font-weight:700; padding:3px 8px; border-radius:6px;">📧 Email 70к</span>
+      </div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Цель на курс</div>
+      <div class="goal-text">Перестать самому заниматься таргетом, делегировать через AI</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Уровень AI</div>
+      <div class="ai-bar-wrap">
+        <div class="ai-bar-track"><div class="ai-bar-fill" style="width:60%"></div></div>
+        <div class="ai-bar-num">6/10</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 26 Marina Fandrich -->
+  <div class="card" data-role="expert">
+    <div class="card-header">
+      <div class="avatar" style="background: linear-gradient(135deg,#7c5cfc,#f59e0b);">MF</div>
+      <div class="card-meta">
+        <div class="card-name">Marina Fandrich</div>
+        <a class="card-handle" href="https://t.me/marinafandrich" target="_blank">✈️ @marinafandrich</a>
+      </div>
+      <span class="role-badge role-expert">💼 Эксперт</span>
+    </div>
+    <div class="card-divider"></div>
+    <div class="card-row">
+      <div class="card-row-label">Ниша</div>
+      <div class="card-row-value">Парикмахер-колорист · онлайн-курс по окрашиванию (Германия)</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Цель на курс</div>
+      <div class="goal-text">Оптимизировать процессы, автоматизировать контент и воронки</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Уровень AI</div>
+      <div class="ai-bar-wrap">
+        <div class="ai-bar-track"><div class="ai-bar-fill" style="width:20%"></div></div>
+        <div class="ai-bar-num">2/10</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 27 Светлана -->
+  <div class="card" data-role="expert">
+    <div class="card-header">
+      <div class="avatar" style="background: linear-gradient(135deg,#22c55e,#00d4ff);">СВ</div>
+      <div class="card-meta">
+        <div class="card-name">Светлана</div>
+        <a class="card-handle" href="https://t.me/mynameissveta" target="_blank">✈️ @mynameissveta</a>
+      </div>
+      <span class="role-badge role-expert">💼 Эксперт</span>
+    </div>
+    <div class="card-divider"></div>
+    <div class="card-row">
+      <div class="card-row-label">Ниша</div>
+      <div class="card-row-value">Бьюти-курсы офлайн и онлайн · 2 страницы Insta по 5k</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Цель на курс</div>
+      <div class="goal-text">Оптимизировать рутинные задачи для повышения эффективности</div>
+    </div>
+    <div class="card-row">
+      <div class="card-row-label">Уровень AI</div>
+      <div class="ai-bar-wrap">
+        <div class="ai-bar-track"><div class="ai-bar-fill" style="width:30%"></div></div>
+        <div class="ai-bar-num">3/10</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  AI-Маркетолог 2.0 · Точка А · Поток 2026 · 27 участников
+</div>
+
+<script>
+  // Filter logic
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const role = btn.dataset.role;
+      document.querySelectorAll('#grid .card').forEach(card => {
+        if (role === 'all' || card.dataset.role === role) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+</script>
+
+</body>
+</html>

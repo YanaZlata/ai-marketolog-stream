@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кейс Софии Дробининой — Архитектор ИИ-систем</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0A0A1F;
+    --bg2: #0F0F2A;
+    --purple: #8B5CF6;
+    --purple-dark: #6D28D9;
+    --purple-light: #A78BFA;
+    --gold: #F59E0B;
+    --gold-light: #FCD34D;
+    --white: #FFFFFF;
+    --gray: #CBD5E1;
+    --gray-dim: #64748B;
+    --card-bg: #13132B;
+    --card-border: rgba(139, 92, 246, 0.3);
+  }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+  }
+
+  /* ── PRESENTATION WRAPPER ── */
+  .presentation {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--bg);
+    padding: 48px 72px;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+
+  .slide.active {
+    display: flex;
+    opacity: 1;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  .slide::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 15% 50%, rgba(139,92,246,0.08) 0%, transparent 50%),
+                      radial-gradient(circle at 85% 20%, rgba(245,158,11,0.05) 0%, transparent 40%);
+    pointer-events: none;
+  }
+
+  /* ── SLIDE NUMBER ── */
+  .slide-num {
+    position: absolute;
+    bottom: 28px;
+    right: 72px;
+    font-size: 13px;
+    color: var(--gray-dim);
+    letter-spacing: 2px;
+  }
+
+  /* ── PROGRESS BAR ── */
+  .progress-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--purple), var(--gold));
+    transition: width 0.4s ease;
+    z-index: 100;
+  }
+
+  /* ── NAV BUTTONS ── */
+  .nav {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+    z-index: 100;
+  }
+
+  .nav button {
+    background: rgba(139,92,246,0.15);
+    border: 1px solid rgba(139,92,246,0.4);
+    color: var(--white);
+    padding: 10px 24px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    transition: all 0.2s;
+    backdrop-filter: blur(10px);
+  }
+
+  .nav button:hover {
+    background: rgba(139,92,246,0.35);
+    border-color: var(--purple);
+  }
+
+  /* ═══════════════════════════════════════
+     SLIDE 1
+  ═══════════════════════════════════════ */
+  #slide1 {
+    background: var(--bg);
+  }
+
+  #slide1 .s1-top {
+    margin-bottom: 36px;
+  }
+
+  #slide1 .label-tag {
+    display: inline-block;
+    background: rgba(139,92,246,0.15);
+    border: 1px solid rgba(139,92,246,0.4);
+    color: var(--purple-light);
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 50px;
+    margin-bottom: 18px;
+  }
+
+  #slide1 h1 {
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+  }
+
+  #slide1 h1 span {
+    background: linear-gradient(90deg, var(--purple-light), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  #slide1 .s1-subtitle {
+    font-size: 18px;
+    color: var(--gray);
+    margin-bottom: 32px;
+  }
+
+  .s1-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    flex: 1;
+    align-items: start;
+  }
+
+  .s1-who {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 24px;
+  }
+
+  .s1-who-title {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--purple-light);
+    margin-bottom: 18px;
+  }
+
+  .s1-icons {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .s1-icon-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .icon-circle {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: rgba(139,92,246,0.15);
+    border: 1px solid rgba(139,92,246,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .icon-circle.gold {
+    background: rgba(245,158,11,0.12);
+    border-color: rgba(245,158,11,0.3);
+  }
+
+  .s1-icon-item span {
+    font-size: 15px;
+    color: var(--gray);
+    line-height: 1.4;
+  }
+
+  .s1-reality {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 24px;
+  }
+
+  .s1-reality-title {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gray-dim);
+    margin-bottom: 18px;
+  }
+
+  .reality-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.03);
+  }
+
+  .reality-item .ri-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .reality-item p {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.5;
+  }
+
+  .s1-trigger {
+    margin-top: 24px;
+    background: linear-gradient(135deg, rgba(245,158,11,0.12), rgba(245,158,11,0.06));
+    border: 1px solid rgba(245,158,11,0.35);
+    border-radius: 14px;
+    padding: 16px 24px;
+    text-align: center;
+    grid-column: 1 / -1;
+  }
+
+  .s1-trigger p {
+    font-size: 17px;
+    font-style: italic;
+    color: var(--gold-light);
+    line-height: 1.5;
+  }
+
+  /* ═══════════════════════════════════════
+     SLIDE 2
+  ═══════════════════════════════════════ */
+  #slide2 h2, #slide3 h2, #slide4 h2, #slide5 h2, #slide6 h2, #slide7 h2 {
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+
+  .slide-subtitle {
+    font-size: 16px;
+    color: var(--gray-dim);
+    margin-bottom: 36px;
+    letter-spacing: 0.5px;
+  }
+
+  .cards-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    flex: 1;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    padding: 28px 24px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s;
+  }
+
+  .card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--purple), transparent);
+  }
+
+  .card .card-emoji {
+    font-size: 36px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .card p {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  .card.gold-border {
+    border-color: rgba(245,158,11,0.3);
+  }
+
+  .card.gold-border::after {
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+
+  /* ═══════════════════════════════════════
+     SLIDE 3 — Timeline
+  ═══════════════════════════════════════ */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    flex: 1;
+    justify-content: center;
+  }
+
+  .timeline-step {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 24px;
+    align-items: start;
+    position: relative;
+  }
+
+  .timeline-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 56px;
+    top: 52px;
+    bottom: -28px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--purple), rgba(139,92,246,0.1));
+  }
+
+  .timeline-step + .timeline-step {
+    margin-top: 28px;
+  }
+
+  .tl-badge {
+    width: 110px;
+    text-align: center;
+  }
+
+  .tl-circle {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--purple-dark), var(--purple));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin: 0 auto 8px;
+    box-shadow: 0 0 20px rgba(139,92,246,0.4);
+  }
+
+  .tl-circle.gold-circle {
+    background: linear-gradient(135deg, #D97706, var(--gold));
+    box-shadow: 0 0 20px rgba(245,158,11,0.4);
+  }
+
+  .tl-label {
+    font-size: 11px;
+    color: var(--purple-light);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  .tl-label.gold-label {
+    color: var(--gold-light);
+  }
+
+  .tl-content {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 20px 24px;
+  }
+
+  .tl-content h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .tl-content p {
+    font-size: 15px;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  /* ═══════════════════════════════════════
+     SLIDE 4 — Before/After
+  ═══════════════════════════════════════ */
+  .ba-wrapper {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 20px;
+    align-items: center;
+    flex: 1;
+  }
+
+  .ba-block {
+    background: var(--card-bg);
+    border-radius: 18px;
+    padding: 28px 24px;
+    height: 100%;
+  }
+
+  .ba-block.was {
+    border: 1px solid rgba(255,255,255,0.12);
+    opacity: 1;
+  }
+
+  .ba-block.is-now {
+    border: 1px solid rgba(139,92,246,0.4);
+    background: linear-gradient(135deg, #13132B, #1A1040);
+    box-shadow: 0 0 40px rgba(139,92,246,0.15);
+  }
+
+  .ba-label {
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    font-weight: 700;
+  }
+
+  .ba-label.red { color: #F87171; }
+  .ba-label.green { color: #34D399; }
+
+  .ba-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 15px;
+    color: var(--gray);
+    line-height: 1.5;
+  }
+
+  .ba-item.was-item {
+    text-decoration: line-through;
+    text-decoration-color: rgba(248,113,113,0.6);
+    color: #94A3B8;
+  }
+
+  .ba-arrow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ba-arrow-line {
+    width: 2px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--purple), var(--gold));
+    border-radius: 2px;
+  }
+
+  .ba-arrow-head {
+    font-size: 28px;
+    background: linear-gradient(135deg, var(--purple), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .ba-arrow-text {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--purple-light);
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+
+  .ba-bottom {
+    margin-top: 24px;
+    background: linear-gradient(135deg, rgba(245,158,11,0.1), rgba(245,158,11,0.05));
+    border: 1px solid rgba(245,158,11,0.3);
+    border-radius: 12px;
+    padding: 14px 24px;
+    text-align: center;
+    font-size: 15px;
+    color: var(--gold-light);
+    line-height: 1.5;
+  }
+
+  /* ═══════════════════════════════════════
+     SLIDE 5 — Metrics
+  ═══════════════════════════════════════ */
+  .metrics-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+
+  .metric-card {
+    border-radius: 18px;
+    padding: 28px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .metric-card.purple-m {
+    background: linear-gradient(135deg, #4C1D95, #6D28D9);
+    box-shadow: 0 8px 32px rgba(109,40,217,0.4);
+  }
+
+  .metric-card.gold-m {
+    background: linear-gradient(135deg, #92400E, #D97706);
+    box-shadow: 0 8px 32px rgba(217,119,6,0.4);
+  }
+
+  .metric-card.green-m {
+    background: linear-gradient(135deg, #065F46, #059669);
+    box-shadow: 0 8px 32px rgba(5,150,105,0.4);
+  }
+
+  .metric-big {
+    font-size: 56px;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 8px;
+    letter-spacing: -2px;
+  }
+
+  .metric-label {
+    font-size: 14px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.4;
+  }
+
+  .quote-block {
+    background: var(--card-bg);
+    border: 1px solid rgba(139,92,246,0.2);
+    border-left: 4px solid var(--purple);
+    border-radius: 0 14px 14px 0;
+    padding: 20px 24px;
+    position: relative;
+  }
+
+  .quote-block::before {
+    content: '"';
+    position: absolute;
+    top: -10px;
+    left: 20px;
+    font-size: 80px;
+    color: rgba(139,92,246,0.2);
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+
+  .quote-text {
+    font-size: 16px;
+    font-style: italic;
+    color: var(--gray);
+    line-height: 1.7;
+    margin-bottom: 8px;
+  }
+
+  .quote-author {
+    font-size: 13px;
+    color: var(--purple-light);
+    letter-spacing: 1px;
+  }
+
+  .status-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(52, 211, 153, 0.1);
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    border-radius: 50px;
+    padding: 8px 18px;
+    font-size: 14px;
+    color: #6EE7B7;
+    margin-top: 16px;
+  }
+
+  /* ═══════════════════════════════════════
+     SLIDE 6 — Why it worked
+  ═══════════════════════════════════════ */
+  .why-blocks {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    flex: 1;
+    justify-content: center;
+  }
+
+  .why-block {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 20px;
+    align-items: center;
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 16px;
+    padding: 20px 24px;
+    transition: border-color 0.2s;
+  }
+
+  .why-block:nth-child(1) { border-left: 3px solid var(--purple); }
+  .why-block:nth-child(2) { border-left: 3px solid var(--gold); }
+  .why-block:nth-child(3) { border-left: 3px solid #34D399; }
+
+  .why-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    background: rgba(139,92,246,0.1);
+  }
+
+  .why-block:nth-child(2) .why-icon { background: rgba(245,158,11,0.1); }
+  .why-block:nth-child(3) .why-icon { background: rgba(52,211,153,0.1); }
+
+  .why-block h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .why-block p {
+    font-size: 15px;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  /* ═══════════════════════════════════════
+     SLIDE 7 — CTA
+  ═══════════════════════════════════════ */
+  #slide7 {
+    justify-content: flex-start;
+  }
+
+  .choice-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 28px;
+  }
+
+  .choice-col {
+    border-radius: 18px;
+    padding: 28px 24px;
+  }
+
+  .choice-col.old {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    opacity: 0.75;
+  }
+
+  .choice-col.new {
+    background: linear-gradient(135deg, #1E0F4F, #2D1060);
+    border: 1px solid rgba(139,92,246,0.5);
+    box-shadow: 0 0 40px rgba(139,92,246,0.2);
+  }
+
+  .choice-col h3 {
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    font-weight: 700;
+  }
+
+  .choice-col.old h3 { color: var(--gray-dim); }
+  .choice-col.new h3 { color: var(--purple-light); }
+
+  .choice-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 15px;
+    color: var(--gray);
+    line-height: 1.5;
+  }
+
+  .choice-item .ci-mark {
+    font-size: 16px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .cta-block {
+    background: linear-gradient(135deg, #92400E 0%, #D97706 40%, #F59E0B 100%);
+    border-radius: 18px;
+    padding: 28px 36px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 24px;
+    box-shadow: 0 12px 48px rgba(245,158,11,0.3);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-block::before {
+    content: '🔥';
+    position: absolute;
+    right: 160px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 80px;
+    opacity: 0.1;
+  }
+
+  .cta-left h3 {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--white);
+    margin-bottom: 4px;
+    line-height: 1.2;
+  }
+
+  .cta-left p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.5;
+  }
+
+  .cta-btn {
+    background: rgba(0,0,0,0.25);
+    border: 2px solid rgba(255,255,255,0.5);
+    color: var(--white);
+    padding: 14px 28px;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+    backdrop-filter: blur(10px);
+  }
+
+  .cta-btn:hover {
+    background: rgba(0,0,0,0.4);
+    border-color: white;
+  }
+
+  .slide7-footer {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 12px;
+    color: var(--gray-dim);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ── DECORATIVE DOTS ── */
+  .deco-dot {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="presentation">
+
+  <!-- PROGRESS -->
+  <div class="progress-bar" id="progress"></div>
+
+  <!-- ══════════════════════════════════
+       SLIDE 1
+  ══════════════════════════════════ -->
+  <div class="slide active" id="slide1">
+    <!-- decorative glow -->
+    <div class="deco-dot" style="width:400px;height:400px;background:radial-gradient(circle,rgba(139,92,246,0.1) 0%,transparent 70%);top:-100px;right:-100px;"></div>
+
+    <div class="s1-top">
+      <div class="label-tag">КЕЙС ТРАНСФОРМАЦИИ</div>
+      <h1>Точка А: <span>«Золотая клетка»</span><br>эксперта</h1>
+      <p class="s1-subtitle">История Софии Дробининой — от «училки на продлёнке» до Архитектора ИИ-систем</p>
+    </div>
+
+    <div class="s1-cols">
+      <div class="s1-who">
+        <div class="s1-who-title">Кто такая София</div>
+        <div class="s1-icons">
+          <div class="s1-icon-item">
+            <div class="icon-circle">🏆</div>
+            <span>10 лет в продажах — феноменальный опыт</span>
+          </div>
+          <div class="s1-icon-item">
+            <div class="icon-circle">💡</div>
+            <span>Уникальная экспертиза: окупаемость клиентов <strong style="color:#A78BFA">×8</strong></span>
+          </div>
+          <div class="s1-icon-item">
+            <div class="icon-circle gold">❤️</div>
+            <span>Редкая эмпатия и чувство клиента</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="s1-reality">
+        <div class="s1-reality-title">Реальность до сессии</div>
+        <div class="reality-item">
+          <span class="ri-icon">🔥</span>
+          <p>Глубокое выгорание и «эмоциональные качели»</p>
+        </div>
+        <div class="reality-item">
+          <span class="ri-icon">📞</span>
+          <p>Работа «училкой»: 2 часа на созвоне — диктует экспертам что отвечать</p>
+        </div>
+        <div class="reality-item">
+          <span class="ri-icon">📊</span>
+          <p>Клиенты растут ×8, а сама «умирает» в операционке</p>
+        </div>
+        <div class="reality-item">
+          <span class="ri-icon">🚫</span>
+          <p>Жёсткий потолок: не больше 4 проектов одновременно</p>
+        </div>
+      </div>
+
+      <div class="s1-trigger">
+        <p>«Узнаёте себя? Ваш доход растёт только вместе с вашим недосыпом?»</p>
+      </div>
+    </div>
+
+    <div class="slide-num">01 / 07</div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       SLIDE 2
+  ══════════════════════════════════ -->
+  <div class="slide" id="slide2">
+    <div class="deco-dot" style="width:500px;height:500px;background:radial-gradient(circle,rgba(245,158,11,0.06) 0%,transparent 70%);bottom:-150px;left:-100px;"></div>
+
+    <h2>Почему «старые методы»<br>вели в тупик</h2>
+    <p class="slide-subtitle">Три попытки — три тупика</p>
+
+    <div class="cards-row" style="align-items:stretch;">
+      <div class="card">
+        <span class="card-emoji">👥</span>
+        <h3>Ассистенты<br>не помогали</h3>
+        <p>Не могли передать уникальный Tone of Voice Софии — каждый новый человек «бесил» и не решал проблему</p>
+      </div>
+
+      <div class="card">
+        <span class="card-emoji">📵</span>
+        <h3>Удалила Instagram<br>на 16 000 подписчиков</h3>
+        <p>Не видела пути масштабирования без саморазрушения. Выход — выключиться, а не расти</p>
+      </div>
+
+      <div class="card gold-border">
+        <span class="card-emoji">⚠️</span>
+        <h3>Диагноз Влада:<br>«Каменный век»</h3>
+        <p style="color:#FCD34D;font-style:italic;">Попытка продавать свои часы вместо технологии — тупик, из которого нельзя выйти трудом</p>
+      </div>
+    </div>
+
+    <div class="slide-num">02 / 07</div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       SLIDE 3
+  ══════════════════════════════════ -->
+  <div class="slide" id="slide3">
+    <div class="deco-dot" style="width:350px;height:350px;background:radial-gradient(circle,rgba(139,92,246,0.12) 0%,transparent 70%);top:0;right:0;"></div>
+
+    <h2>Момент «Хирургии»</h2>
+    <p class="slide-subtitle">Что произошло за 60 минут стратегической сессии</p>
+
+    <div class="timeline">
+      <div class="timeline-step">
+        <div class="tl-badge">
+          <div class="tl-circle">🔬</div>
+          <div class="tl-label">15 мин</div>
+        </div>
+        <div class="tl-content">
+          <h3>Деконструкция</h3>
+          <p>Влад вскрыл главную ошибку за 15 минут — <strong style="color:#A78BFA">София продавала «процесс», а не «систему»</strong>. Продавала себя, а не технологию.</p>
+        </div>
+      </div>
+
+      <div class="timeline-step">
+        <div class="tl-badge">
+          <div class="tl-circle">⚡</div>
+          <div class="tl-label">Сдвиг</div>
+        </div>
+        <div class="tl-content">
+          <h3>Мгновенное решение</h3>
+          <p>Переход от модели <strong style="color:#E2E8F0">«я делаю руками»</strong> → <strong style="color:#A78BFA">«я внедряю ИИ-инфраструктуру отдела продаж»</strong></p>
+        </div>
+      </div>
+
+      <div class="timeline-step">
+        <div class="tl-badge">
+          <div class="tl-circle gold-circle">🤖</div>
+          <div class="tl-label gold-label">Магия AI</div>
+        </div>
+        <div class="tl-content" style="border-color:rgba(245,158,11,0.3)">
+          <h3 style="color:#FCD34D">Алгоритм ИИ</h3>
+          <p>Обратный инжиниринг прямо на сессии: выгрузка успешных переписок Софии → <strong style="color:#FCD34D">обучение ИИ писать в точности как она</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-num">03 / 07</div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       SLIDE 4
+  ══════════════════════════════════ -->
+  <div class="slide" id="slide4">
+    <h2>«София в коробке»</h2>
+    <p class="slide-subtitle" style="color:#A78BFA">Новая модель — ИИ-отдел продаж под ключ</p>
+
+    <div class="ba-wrapper" style="flex:1;">
+      <div class="ba-block was">
+        <div class="ba-label red">❌ БЫЛО</div>
+        <div class="ba-item was-item"><span>📉</span> 1 София = 4 проекта</div>
+        <div class="ba-item was-item"><span>📞</span> Бесконечные созвоны</div>
+        <div class="ba-item was-item"><span>🔥</span> Выгорание</div>
+        <div class="ba-item was-item"><span>⏰</span> Продажа часов</div>
+        <div class="ba-item was-item"><span>😓</span> Рост = недосып</div>
+        <div class="ba-item was-item"><span>🧱</span> Потолок масштаба</div>
+      </div>
+
+      <div class="ba-arrow">
+        <div class="ba-arrow-line"></div>
+        <div class="ba-arrow-head">→</div>
+        <div class="ba-arrow-text">ТРАНСФОРМАЦИЯ</div>
+        <div class="ba-arrow-head">→</div>
+        <div class="ba-arrow-line"></div>
+      </div>
+
+      <div class="ba-block is-now">
+        <div class="ba-label green">✅ СТАЛО</div>
+        <div class="ba-item"><span style="color:#34D399">🚀</span> <strong style="color:white">1 Sofia AI = 40 проектов</strong></div>
+        <div class="ba-item"><span style="color:#34D399">🧠</span> NotebookLM — цифровой мозг</div>
+        <div class="ba-item"><span style="color:#34D399">⚡</span> Энергия и рост</div>
+        <div class="ba-item"><span style="color:#34D399">💎</span> <strong style="color:white">Продажа системы</strong></div>
+        <div class="ba-item"><span style="color:#34D399">🌙</span> Рост без ночей</div>
+        <div class="ba-item"><span style="color:#34D399">♾️</span> Безграничный масштаб</div>
+      </div>
+    </div>
+
+    <div class="ba-bottom">
+      🧠 10 лет экспертизы → единый цифровой мозг, который <strong>не устаёт и не выгорает</strong>
+    </div>
+
+    <div class="slide-num">04 / 07</div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       SLIDE 5
+  ══════════════════════════════════ -->
+  <div class="slide" id="slide5">
+    <h2>Точка Б: Энергетический взрыв</h2>
+    <p class="slide-subtitle">Финансовый и ресурсный результат трансформации</p>
+
+    <div class="metrics-row">
+      <div class="metric-card purple-m">
+        <div class="metric-big">40</div>
+        <div class="metric-label">проектов вместо 4<br><small style="opacity:0.7">рост масштаба в 10 раз</small></div>
+      </div>
+      <div class="metric-card gold-m">
+        <div class="metric-big" style="font-size:38px;letter-spacing:-1px;">$500–1K</div>
+        <div class="metric-label">за систему, не за часы<br><small style="opacity:0.7">новый тип продукта</small></div>
+      </div>
+      <div class="metric-card green-m">
+        <div class="metric-big">×10</div>
+        <div class="metric-label">рост без роста нагрузки<br><small style="opacity:0.7">деньги «в лёгкости»</small></div>
+      </div>
+    </div>
+
+    <div class="quote-block">
+      <p class="quote-text">«Нужно сокращать путь от идеи до реализации — и хватит думать. Надо просто фиксировать всё в нейронки»</p>
+      <div class="quote-author">— СОФИЯ ДРОБИНИНА</div>
+    </div>
+
+    <div>
+      <div class="status-tag">💃 «Готова танцевать» — страх сменился чётким вектором и дофамином от лёгкости решений</div>
+    </div>
+
+    <div class="slide-num">05 / 07</div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       SLIDE 6
+  ══════════════════════════════════ -->
+  <div class="slide" id="slide6">
+    <div class="deco-dot" style="width:400px;height:400px;background:radial-gradient(circle,rgba(139,92,246,0.08) 0%,transparent 70%);top:-50px;right:-50px;"></div>
+
+    <h2>Почему это сработало?</h2>
+    <p class="slide-subtitle">Сила стратегической сессии с Владом Ясько</p>
+
+    <div class="why-blocks">
+      <div class="why-block">
+        <div class="why-icon">👁️</div>
+        <div>
+          <h3>Взгляд со стороны</h3>
+          <p>Влад увидел «чёрную дыру», которую София не замечала <strong style="color:#E2E8F0">годами</strong>. Когда ты внутри системы — ты не видишь систему.</p>
+        </div>
+      </div>
+
+      <div class="why-block">
+        <div class="why-icon">⚡</div>
+        <div>
+          <h3 style="color:#FCD34D">Скорость</h3>
+          <p>За <strong style="color:#FCD34D">60 минут</strong> решена проблема, которая мучила эксперта <strong style="color:#FCD34D">6 лет</strong>. Не терапия — хирургия.</p>
+        </div>
+      </div>
+
+      <div class="why-block">
+        <div class="why-icon">🛠️</div>
+        <div>
+          <h3 style="color:#6EE7B7">Твёрдые инструменты</h3>
+          <p>Конкретные промпты, структуры и алгоритмы — <strong style="color:#6EE7B7">которые можно внедрять в тот же день</strong>. Не теория — практика.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-num">06 / 07</div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       SLIDE 7
+  ══════════════════════════════════ -->
+  <div class="slide" id="slide7">
+    <h2>Ваш выбор сегодня</h2>
+    <p class="slide-subtitle">Два пути — одно решение</p>
+
+    <div class="choice-cols">
+      <div class="choice-col old">
+        <h3>Продолжать как раньше</h3>
+        <div class="choice-item"><span class="ci-mark">❌</span> Месяцами «допиливать» продукт в одиночку</div>
+        <div class="choice-item"><span class="ci-mark">❌</span> Расти только через недосып и выгорание</div>
+        <div class="choice-item"><span class="ci-mark">❌</span> Топтаться на месте, пока конкуренты внедряют ИИ</div>
+        <div class="choice-item"><span class="ci-mark">❌</span> Нанять ещё одного «бесящего» ассистента</div>
+      </div>
+
+      <div class="choice-col new">
+        <h3>Пройти стратегическую сессию</h3>
+        <div class="choice-item"><span class="ci-mark" style="color:#A78BFA">✅</span> <strong style="color:#E2E8F0">Выйти с готовой моделью</strong> масштабирования</div>
+        <div class="choice-item"><span class="ci-mark" style="color:#A78BFA">✅</span> Деньги <strong style="color:#E2E8F0">«в лёгкости»</strong> — без найма и выгорания</div>
+        <div class="choice-item"><span class="ci-mark" style="color:#A78BFA">✅</span> Системный ИИ-рост <strong style="color:#E2E8F0">с первого дня</strong></div>
+        <div class="choice-item"><span class="ci-mark" style="color:#A78BFA">✅</span> Конкретные промпты и структуры на руках</div>
+      </div>
+    </div>
+
+    <div class="cta-block">
+      <div class="cta-left">
+        <h3>🔥 Доплатите $300 прямо сейчас</h3>
+        <p>Заберите свою стратегию успеха — пока места на личный разбор не закончились</p>
+      </div>
+      <button class="cta-btn">Забрать место →</button>
+    </div>
+
+    <p class="slide7-footer">Влад Ясько · Стратегические сессии по ИИ-трансформации вашего бизнеса</p>
+
+    <div class="slide-num">07 / 07</div>
+  </div>
+
+</div>
+
+<!-- NAV -->
+<div class="nav">
+  <button onclick="prevSlide()">← Назад</button>
+  <button onclick="nextSlide()">Вперёд →</button>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const progress = document.getElementById('progress');
+  let current = 0;
+
+  function showSlide(n) {
+    slides[current].classList.remove('active');
+    current = (n + slides.length) % slides.length;
+    const s = slides[current];
+    s.style.opacity = '0';
+    s.classList.add('active');
+    requestAnimationFrame(() => { s.style.opacity = '1'; });
+    const pct = ((current + 1) / slides.length) * 100;
+    progress.style.width = pct + '%';
+  }
+
+  function nextSlide() { showSlide(current + 1); }
+  function prevSlide() { showSlide(current - 1); }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); prevSlide(); }
+  });
+
+  // Init progress
+  progress.style.width = (1 / slides.length * 100) + '%';
+</script>
+
+</body>
+</html>
